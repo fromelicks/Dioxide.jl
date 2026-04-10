@@ -16,3 +16,6 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 TestPackage = "3de84ad7-74ec-4978-af9b-7fbc7fd80352"
 TimeZones = "f269a46b-ccf7-5d73-abea-4c690281aa53"
 WGLMakie = "276b4fcb-3e11-5398-bf8b-a0c2d153d008"
+
+[workspace]
+projects = ["TestPackage"]
