@@ -2,8 +2,8 @@ module LifecycleMiddlewareTests
 
 using Test
 using Suppressor
-using Oxygen.Core
-using Oxygen; @oxidize
+using Dioxide.Core
+using Dioxide; @oxidize
 
 @testset "LifecycleMiddleware - startup/shutdown hooks" begin
     sflag = Ref(false)
@@ -38,7 +38,7 @@ end
 
     @testset "startup with throwing hook does not rethrow" begin
         try
-            @suppress_err begin 
+            @suppress_err begin
                 startup(lf2)
                 @test true  # no exception bubbled out
             end
@@ -50,7 +50,7 @@ end
 
     @testset "shutdown with throwing hook does not rethrow" begin
         try
-            @suppress_err begin 
+            @suppress_err begin
                 shutdown(lf2)
                 @test true  # no exception bubbled out
             end

@@ -3,7 +3,7 @@
 function sanitizefile(filelines)
     content = ""
     skips = 0
-    for line in filelines    
+    for line in filelines
         if skips > 0
             skips -= 1
             continue
@@ -11,11 +11,11 @@ function sanitizefile(filelines)
             content *= "```@raw html\n"
         elseif contains(line, "<!-- END HTML -->")
             content *= "```\n"
-        elseif contains(line, "<!-- REPLACE")        
+        elseif contains(line, "<!-- REPLACE")
             _, replace_value, _ = split(line, r"\{\{|\}\}")
             content *= "$replace_value\n"
-            skips += 1 
-        else 
+            skips += 1
+        else
             content *= "$line\n"
         end
     end
@@ -25,4 +25,4 @@ end
 # generate index.md and move assets
 readme = readlines("../README.md")
 write("src/index.md", sanitizefile(readme))
-cp("../oxygen.png", "./src/oxygen.png", force=true)
+cp("../dioxide.png", "./src/dioxide.png", force=true)

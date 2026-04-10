@@ -1,6 +1,6 @@
-module CustomSerializerDemo 
+module CustomSerializerDemo
 
-using Oxygen
+using Dioxide
 using HTTP
 using JSON
 

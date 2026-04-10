@@ -4,7 +4,7 @@ using Test
 using HTTP
 using Dates
 using Sockets
-using Oxygen; @oxidize
+using Dioxide; @oxidize
 using ..Constants
 
 limit = router("/limited", middleware=[RateLimiter(rate_limit=50, window_period=Second(3))])

@@ -24,8 +24,8 @@ Let's take a look back at our first example above we have code to add two number
 In this line we have our request type, route, and function handler defined. Looking closer at our request handler, 
 we can see our variables have type annotations attached to them. 
 
-Oxygen will use any type annotations you give it to try to convert the incoming data into that type. 
-Granted, these are completely optional, if you leave out the type annotation then Oxygen will 
+Dioxide will use any type annotations you give it to try to convert the incoming data into that type. 
+Granted, these are completely optional, if you leave out the type annotation then Dioxide will 
 assume it's a string by default. Below is another way to write the same function without type annotations.
 
 ```julia
@@ -48,18 +48,18 @@ your inputs will always remain up to date with the code.
 
 ## Additional Parameter Type Support
 
-Oxygen supports a lot of different path parameter types outside of 
+Dioxide supports a lot of different path parameter types outside of 
 Julia's base primitives. More complex types & structs are automatically parsed 
 and passed to your request handlers.
 
-In most cases, Oxygen uses the built-in `parse()` function to parse incoming parameters. 
+In most cases, Dioxide uses the built-in `parse()` function to parse incoming parameters. 
 But when the parameter types start getting more complex (eg. `Vector{Int64}` or a custom struct),
-then Oxygen assumes the parameter is a JSON string and uses the JSON library 
+then Dioxide assumes the parameter is a JSON string and uses the JSON library 
 to serialize the parameter into the corresponding type
 
 ```julia
 using Dates
-using Oxygen
+using Dioxide
 
 @enum Fruit apple=1 orange=2 kiwi=3
 

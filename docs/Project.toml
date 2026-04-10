@@ -1,7 +1,7 @@
 [deps]
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
-Oxygen = "df9a0d86-3283-4920-82dc-4555fc0d1d8b"
+Dioxide = "87e48eae-8a39-483b-a0a8-ea1ee7435614"
 
 [compat]
 Documenter = "^1.16.0"
-Oxygen = "^1"
+Dioxide = "^1"

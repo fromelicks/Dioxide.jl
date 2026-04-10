@@ -3,7 +3,7 @@ module AutoDocTests
 using Test
 using Dates
 using HTTP
-using Oxygen; @oxidize
+using Dioxide; @oxidize
 using ..Constants
 using ..TestUtils
 
@@ -11,7 +11,7 @@ struct Car
     name::String
 end
 
-struct Person 
+struct Person
     name::String
     car::Car
 end
@@ -20,17 +20,17 @@ end
     guests::Vector{Person} = [Person("Alice", Car("Toyota")), Person("Bob", Car("Honda"))]
 end
 
-struct PartyInvite 
+struct PartyInvite
     party::Party
     time::DateTime
 end
 
-struct EventInvite 
+struct EventInvite
     party::Party
     times::Vector{DateTime}
 end
 
-@kwdef struct Album 
+@kwdef struct Album
     releaseyear::Int
     artist::Person
     remasteredyear::Union{Int,Nothing}
@@ -75,14 +75,14 @@ schemas = ctx.docs.schema["components"]["schemas"]
 
 @testset "schema merge tests" begin
     obj = Dict("required" => ["field1", "field2"])
-    merged = Oxygen.AutoDoc.mergeschema(obj,obj)
-    
-    # Fix: Test that mergeschema will not duplicate keys in simple vectors 
+    merged = Dioxide.AutoDoc.mergeschema(obj,obj)
+
+    # Fix: Test that mergeschema will not duplicate keys in simple vectors
     @test value_count(obj, "required", "field1") == 1
 
     obj1 = Dict("required" => ["field1"])
     obj2 = Dict("required" => ["field2"])
-    merged = Oxygen.AutoDoc.mergeschema(obj,obj)
+    merged = Dioxide.AutoDoc.mergeschema(obj,obj)
 
     # Test that partial arrays are combined in output
     @test values_present(merged, "required", ["field1", "field2"])
@@ -90,20 +90,20 @@ schemas = ctx.docs.schema["components"]["schemas"]
     # When merging primitive vectors choose the latest instead of merging them
     obj = Dict("required" => ["field1","field1","field2"])
     obj = Dict("required" => ["field1","field2","field2"])
-    merged = Oxygen.AutoDoc.mergeschema(obj,obj)
+    merged = Dioxide.AutoDoc.mergeschema(obj,obj)
     @test value_count(obj, "required", "field1") == 1
     # Verify that merge doesn't remove duplciate entries
     @test value_count(obj, "required", "field2") == 2
 end
 
-@testset "schema gen tests" begin 
+@testset "schema gen tests" begin
 
     # ensure schemas are present for all types
     @test haskey(schemas, "Car")
     @test haskey(schemas, "Person")
     @test haskey(schemas, "Party")
     @test haskey(schemas, "Album")
-    
+
     album = schemas["Album"]
     @test values_present(album, "required", ["releaseyear","artist"])
     # Bug fix: vector of object following object first use missing in 1.7.1
@@ -138,7 +138,7 @@ end
     @test party["properties"]["guests"]["type"] == "array"
     @test party["properties"]["guests"]["items"]["\$ref"] == "#/components/schemas/Person"
     @test party["properties"]["guests"]["default"] == "[{\"name\":\"Alice\",\"car\":{\"name\":\"Toyota\"}},{\"name\":\"Bob\",\"car\":{\"name\":\"Honda\"}}]"
-    
+
     # ensure the generated PartyInvite schema aligns
     party_invite = schemas["PartyInvite"]
     # Properties without default vaules should be required
@@ -156,13 +156,13 @@ end
     @test event_invite["properties"]["times"]["items"]["type"] == "string"
     @test event_invite["properties"]["times"]["items"]["example"] |> !isempty
 
-end 
+end
 
 @testset "additional tests" begin
 
     # Test gettype for number
-    @test Oxygen.AutoDoc.gettype(Float64) == "number"
-    @test Oxygen.AutoDoc.gettype(Int32) == "integer"
+    @test Dioxide.AutoDoc.gettype(Float64) == "number"
+    @test Dioxide.AutoDoc.gettype(Int32) == "integer"
 
     # Define enums
     @enum Base64Enum val1 val2
@@ -207,8 +207,8 @@ end
     @test enum_top["properties"]["enum"]["enum"] == [0, 1]  # val3=0, val4=1
 
     # Test the functions
-    @test Oxygen.AutoDoc.extract_non_null_type(Union{Nothing, Missing}) == Union{}
-    @test Oxygen.AutoDoc.get_element_type(Union{}) == Any
+    @test Dioxide.AutoDoc.extract_non_null_type(Union{Nothing, Missing}) == Union{}
+    @test Dioxide.AutoDoc.get_element_type(Union{}) == Any
 
 end
 

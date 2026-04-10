@@ -1,6 +1,6 @@
 module ErgonomicsDemo
 
-using Oxygen
+using Dioxide
 using Dates
 using HTTP
 using JSON
@@ -14,7 +14,7 @@ struct Address
     zip::String
 end
 
-struct Person 
+struct Person
     name::String
     age::Int
 end

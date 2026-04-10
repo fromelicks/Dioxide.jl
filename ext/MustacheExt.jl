@@ -4,8 +4,8 @@ using HTTP
 using MIMEs
 using Mustache
 
-import Oxygen: mustache
-import Oxygen.Util: response
+import Dioxide: mustache
+import Dioxide.Util: response
 
 export mustache
 
@@ -27,7 +27,7 @@ function mustache(template::String; mime_type=nothing, from_file=false, kwargs..
         if mime_is_known
             return open(io -> mustache(io; mime_type=mime_type, kwargs...), template)
         else
-            # deterime the mime type based on the extension type 
+            # deterime the mime type based on the extension type
             content_type = mime_from_path(template, MIME"application/octet-stream"()) |> contenttype_from_mime
             return open(io -> mustache(io; mime_type=content_type, kwargs...), template)
         end
@@ -35,7 +35,7 @@ function mustache(template::String; mime_type=nothing, from_file=false, kwargs..
 
     # Case 2: A string template was passed directly
     function(data::AbstractDict = Dict(); status=200, headers=[])
-        content = Mustache.render(template, data; kwargs...)        
+        content = Mustache.render(template, data; kwargs...)
         resp_headers = mime_is_known ? [["Content-Type" => mime_type]; headers] : headers
         response(content, status, resp_headers; detect=!mime_is_known)
     end
@@ -56,7 +56,7 @@ function mustache(tokens::Mustache.MustacheTokens; mime_type=nothing, kwargs...)
         content = Mustache.render(tokens, data; kwargs...)
         resp_headers = mime_is_known ? [["Content-Type" => mime_type]; headers] : headers
         response(content, status, resp_headers; detect=!mime_is_known)
-    end 
+    end
 end
 
 """

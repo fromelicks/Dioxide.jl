@@ -1,5 +1,5 @@
-module ParallelDemo 
-using Oxygen
+module ParallelDemo
+using Dioxide
 using HTTP
 using JSON
 using SwaggerMarkdown

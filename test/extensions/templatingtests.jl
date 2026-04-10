@@ -1,10 +1,10 @@
-module TemplatingTests 
+module TemplatingTests
 using MIMEs
 using Test
 using HTTP
 using Mustache
 using OteraEngine
-using Oxygen
+using Dioxide
 
 function clean_output(result::String)
     # Replace carriage returns followed by line feeds (\r\n) with a single newline (\n)
@@ -56,20 +56,20 @@ Well, 6000.0 dollars, after taxes.
 
 @testset "Templating Module Tests" begin
 
-    @testset "mustache() from string no args " begin 
+    @testset "mustache() from string no args " begin
         plain_temp = "Hello World!"
         render = mustache(plain_temp, mime_type="text/plain")
         response = render()
         @test response.body |> String |> clean_output == plain_temp
     end
 
-    @testset "mustache() from string tests " begin 
+    @testset "mustache() from string tests " begin
         render = mustache(mustache_template_str, mime_type="text/plain")
         response = render(data)
         @test response.body |> String |> clean_output == expected_output
     end
 
-    @testset "mustache() from string tests w/ content type" begin 
+    @testset "mustache() from string tests w/ content type" begin
         render = mustache(mustache_template_str)
         response = render(data)
         @test response.body |> String |> clean_output == expected_output
@@ -77,25 +77,25 @@ Well, 6000.0 dollars, after taxes.
 
 
 
-    @testset "mustache() from file no content type" begin 
+    @testset "mustache() from file no content type" begin
         render = mustache("./content/mustache_template.txt", from_file=true)
         response = render(data)
         @test response.body |> String |> clean_output == expected_output
     end
 
-    @testset "mustache() from file w/ content type" begin 
+    @testset "mustache() from file w/ content type" begin
         render = mustache("./content/mustache_template.txt", mime_type="text/plain", from_file=true)
         response = render(data)
         @test response.body |> String |> clean_output == expected_output
     end
 
-    @testset "mustache() from file with no content type" begin 
+    @testset "mustache() from file with no content type" begin
         render = open(mustache, "./content/mustache_template.txt")
         response = render(data)
         @test response.body |> String |> clean_output == expected_output
     end
 
-    @testset "mustache() from file with content type" begin 
+    @testset "mustache() from file with content type" begin
         render = open(io -> mustache(io; mime_type="text/plain"), "./content/mustache_template.txt")
         response = render(data)
         @test response.body |> String |> clean_output == expected_output
@@ -103,53 +103,53 @@ Well, 6000.0 dollars, after taxes.
 
 
 
-    @testset "mustache() from template" begin 
+    @testset "mustache() from template" begin
         render = mustache(mustache_template)
         response = render(data)
         @test response.body |> String |> clean_output == expected_output
     end
 
-    @testset "mustache() from template with content type" begin 
+    @testset "mustache() from template with content type" begin
         render = mustache(mustache_template, mime_type="text/plain")
         response = render(data)
         @test response.body |> String |> clean_output == expected_output
     end
 
 
-    @testset "mustache api tests" begin 
+    @testset "mustache api tests" begin
 
         mus_str = mustache(mustache_template_str)
         mus_tpl = mustache(mustache_template)
         mus_file = mustache("./content/mustache_template.txt", from_file=true)
-        
+
         @get "/mustache/string" function()
             return mus_str(data)
         end
-        
+
         @get "/mustache/template" function()
             return mus_tpl(data)
         end
-        
+
         @get "/mustache/file" function()
             return mus_file(data)
         end
-        
+
         r = internalrequest(HTTP.Request("GET", "/mustache/string"))
         @test r.status == 200
         @test r.body |> String |> clean_output == expected_output
-        
+
         r = internalrequest(HTTP.Request("GET", "/mustache/template"))
         @test r.status == 200
         @test r.body |> String |> clean_output == expected_output
-        
+
         r = internalrequest(HTTP.Request("GET", "/mustache/file"))
         @test r.status == 200
         @test r.body |> String |> clean_output == expected_output
-        
+
     end
 
 
-    @testset "otera() from string" begin 
+    @testset "otera() from string" begin
 
         template = """
         <html>
@@ -203,7 +203,7 @@ Well, 6000.0 dollars, after taxes.
     end
 
 
-    @testset "otera() from template file" begin 
+    @testset "otera() from template file" begin
 
         expected_output = """
         <html>
@@ -239,7 +239,7 @@ Well, 6000.0 dollars, after taxes.
     end
 
 
-    @testset "otera() from template file with no args" begin 
+    @testset "otera() from template file with no args" begin
 
         expected_output = """
         <html>
@@ -271,7 +271,7 @@ Well, 6000.0 dollars, after taxes.
     end
 
 
-    @testset "otera() from template file with jl init data" begin 
+    @testset "otera() from template file with jl init data" begin
 
         expected_output = """
         <html>
@@ -287,7 +287,7 @@ Well, 6000.0 dollars, after taxes.
         @test result.body |> String |> clean_output == expected_output
     end
 
-    @testset "otera() passing evaluated inputs to template" begin 
+    @testset "otera() passing evaluated inputs to template" begin
         template = "{{value}}. Hello {{ name }}!"
         expected_output = "27. Hello world!"
         render = otera(template)

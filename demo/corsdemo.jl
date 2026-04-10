@@ -1,6 +1,6 @@
 module CorsDemo
 
-using Oxygen
+using Dioxide
 using HTTP
 
 allowed_origins = [ "Access-Control-Allow-Origin" => "*" ]

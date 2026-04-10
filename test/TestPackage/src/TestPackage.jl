@@ -3,7 +3,7 @@ module TestPackage
 using Base: @kwdef
 
 push!(LOAD_PATH, "../../")
-using Oxygen; @oxidize
+using Dioxide; @oxidize
 
 export start, stop
 

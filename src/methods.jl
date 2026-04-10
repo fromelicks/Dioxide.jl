@@ -7,8 +7,8 @@ Reset all the internal state variables
 """
 function resetstate()
     # prevent context reset when created at compile-time
-    if (@__MODULE__) == Oxygen
-        CONTEXT[] = Oxygen.Core.ServerContext()
+    if (@__MODULE__) == Dioxide
+        CONTEXT[] = Dioxide.Core.ServerContext()
     end
 end
 
@@ -17,16 +17,16 @@ function context()
     return ismissing(app_ctx) ? missing : app_ctx.payload
 end
 
-function serve(; kwargs...) 
+function serve(; kwargs...)
     async = Base.get(kwargs, :async, false)
     try
         # return the resulting HTTP.Server object
-        return Oxygen.Core.serve(CONTEXT[]; kwargs...)
+        return Dioxide.Core.serve(CONTEXT[]; kwargs...)
     finally
         # close server on exit if we aren't running asynchronously
-        if !async 
+        if !async
             terminate()
-            # only reset state on exit if we aren't running asynchronously & are running it interactively 
+            # only reset state on exit if we aren't running asynchronously & are running it interactively
             isinteractive() && resetstate()
         end
     end
@@ -47,7 +47,7 @@ end
 """
     @get(path::String, func::Function)
 
-Used to register a function to a specific endpoint to handle GET requests  
+Used to register a function to a specific endpoint to handle GET requests
 """
 macro get(path, func)
     path, func = adjustparams(path, func)
@@ -128,7 +128,7 @@ end
 """
     adjustparams(path, func)
 
-Adjust the order of `path` and `func` based on their types. This is used to support the `do ... end` syntax for 
+Adjust the order of `path` and `func` based on their types. This is used to support the `do ... end` syntax for
 the routing macros.
 """
 function adjustparams(path, func)
@@ -145,7 +145,7 @@ end
 
 function route(methods::Vector{String}, path::Union{String,HOFRouter}, func::Function)
     for method in methods
-        Oxygen.Core.register(CONTEXT[], method, path, func)
+        Dioxide.Core.register(CONTEXT[], method, path, func)
     end
 end
 
@@ -198,8 +198,8 @@ post(func::Function, path::HOFRouter)   = route([POST], path, func)
 
 Convenience function to register a PUT route. Equivalent to `@put`.
 """
-put(func::Function, path::String)       = route([PUT], path, func) 
-put(func::Function, path::HOFRouter)    = route([PUT], path, func) 
+put(func::Function, path::String)       = route([PUT], path, func)
+put(func::Function, path::HOFRouter)    = route([PUT], path, func)
 
 """
     patch(func::Function, path::String)
@@ -227,9 +227,9 @@ delete(func::Function, path::HOFRouter) = route([DELETE], path, func)
 Mount all files inside the /static folder (or user defined mount point)
 """
 macro staticfiles(folder, mountdir="static", headers=[])
-    printstyled("@staticfiles macro is deprecated, please use the staticfiles() function instead\n", color = :red, bold = true) 
+    printstyled("@staticfiles macro is deprecated, please use the staticfiles() function instead\n", color = :red, bold = true)
     quote
-        staticfiles($(esc(folder)), $(esc(mountdir)); headers=$(esc(headers))) 
+        staticfiles($(esc(folder)), $(esc(mountdir)); headers=$(esc(headers)))
     end
 end
 
@@ -237,31 +237,31 @@ end
 """
     @dynamicfiles(folder::String, mountdir::String, headers::Vector{Pair{String,String}}=[])
 
-Mount all files inside the /static folder (or user defined mount point), 
+Mount all files inside the /static folder (or user defined mount point),
 but files are re-read on each request
 """
 macro dynamicfiles(folder, mountdir="static", headers=[])
-    printstyled("@dynamicfiles macro is deprecated, please use the dynamicfiles() function instead\n", color = :red, bold = true) 
+    printstyled("@dynamicfiles macro is deprecated, please use the dynamicfiles() function instead\n", color = :red, bold = true)
     quote
-        dynamicfiles($(esc(folder)), $(esc(mountdir)); headers=$(esc(headers))) 
-    end      
+        dynamicfiles($(esc(folder)), $(esc(mountdir)); headers=$(esc(headers)))
+    end
 end
 
 
 staticfiles(
-    folder::String, 
-    mountdir::String="static"; 
-    headers::Vector=[], 
+    folder::String,
+    mountdir::String="static";
+    headers::Vector=[],
     loadfile::Nullable{Function}=nothing
-) = Oxygen.Core.staticfiles(CONTEXT[], CONTEXT[].service.router, folder, mountdir; headers, loadfile)
+) = Dioxide.Core.staticfiles(CONTEXT[], CONTEXT[].service.router, folder, mountdir; headers, loadfile)
 
 
 dynamicfiles(
-    folder::String, 
-    mountdir::String="static"; 
-    headers::Vector=[], 
+    folder::String,
+    mountdir::String="static";
+    headers::Vector=[],
     loadfile::Nullable{Function}=nothing
-) = Oxygen.Core.dynamicfiles(CONTEXT[], CONTEXT[].service.router, folder, mountdir; headers, loadfile)
+) = Dioxide.Core.dynamicfiles(CONTEXT[], CONTEXT[].service.router, folder, mountdir; headers, loadfile)
 
 """
     getexternalurl()
@@ -277,17 +277,17 @@ function getexternalurl() :: String
 end
 
 """
-    internalrequest(req::Oxygen.Request; middleware::Vector=[], metrics::Bool=false, serialize::Bool=true, catch_errors=true)
+    internalrequest(req::Dioxide.Request; middleware::Vector=[], metrics::Bool=false, serialize::Bool=true, catch_errors=true)
 
 Sends an internal request to the server, allowing for communication between different parts of the application.
 """
-internalrequest(req::Oxygen.Request; middleware::Vector=[], metrics::Bool=false, serialize::Bool=true, catch_errors=true) = 
-    Oxygen.Core.internalrequest(CONTEXT[], req; middleware, metrics, serialize, catch_errors)
+internalrequest(req::Dioxide.Request; middleware::Vector=[], metrics::Bool=false, serialize::Bool=true, catch_errors=true) =
+    Dioxide.Core.internalrequest(CONTEXT[], req; middleware, metrics, serialize, catch_errors)
 
 """
-    router(prefix::String = ""; 
-                tags::Vector{String} = Vector{String}(), 
-                middleware::Nullable{Vector} = nothing, 
+    router(prefix::String = "";
+                tags::Vector{String} = Vector{String}(),
+                middleware::Nullable{Vector} = nothing,
                 interval::Nullable{Real} = nothing,
                 cron::Nullable{String} = nothing)
 
@@ -303,18 +303,18 @@ Create a new router instance.
 # Returns
 A router instance that can be used to define and manage a set of related routes.
 """
-function router(prefix::String = ""; 
-                tags::Vector{String} = Vector{String}(), 
-                middleware::Nullable{Vector} = nothing, 
+function router(prefix::String = "";
+                tags::Vector{String} = Vector{String}(),
+                middleware::Nullable{Vector} = nothing,
                 interval::Nullable{Real} = nothing,
                 cron::Nullable{String} = nothing)
 
-    return Oxygen.Core.router(CONTEXT[], prefix; tags, middleware, interval, cron)
+    return Dioxide.Core.router(CONTEXT[], prefix; tags, middleware, interval, cron)
 end
 
 
-mergeschema(route::String, customschema::Dict) = Oxygen.Core.mergeschema(CONTEXT[].docs.schema, route, customschema)
-mergeschema(customschema::Dict) = Oxygen.Core.mergeschema(CONTEXT[].docs.schema, customschema)
+mergeschema(route::String, customschema::Dict) = Dioxide.Core.mergeschema(CONTEXT[].docs.schema, route, customschema)
+mergeschema(customschema::Dict) = Dioxide.Core.mergeschema(CONTEXT[].docs.schema, customschema)
 
 
 """
@@ -342,36 +342,36 @@ end
 """
     @repeat(interval::Real, func::Function)
 
-Registers a repeat task. This will extract either the function name 
-or the random Id julia assigns to each lambda function. 
+Registers a repeat task. This will extract either the function name
+or the random Id julia assigns to each lambda function.
 """
 macro repeat(interval, func)
-    quote 
-        Oxygen.Core.task($(CONTEXT[].tasks.registered_tasks), $(esc(interval)), string($(esc(func))), $(esc(func)))
+    quote
+        Dioxide.Core.task($(CONTEXT[].tasks.registered_tasks), $(esc(interval)), string($(esc(func))), $(esc(func)))
     end
 end
 
 """
 @repeat(interval::Real, name::String, func::Function)
 
-This variation provides way manually "name" a registered repeat task. This information 
+This variation provides way manually "name" a registered repeat task. This information
 is used by the server on startup to log out all cron jobs.
 """
 macro repeat(interval, name, func)
-    quote 
-        Oxygen.Core.task($(CONTEXT[].tasks.registered_tasks), $(esc(interval)), string($(esc(name))), $(esc(func)))
+    quote
+        Dioxide.Core.task($(CONTEXT[].tasks.registered_tasks), $(esc(interval)), string($(esc(name))), $(esc(func)))
     end
 end
 
 """
     @cron(expression::String, func::Function)
 
-Registers a function with a cron expression. This will extract either the function name 
-or the random Id julia assigns to each lambda function. 
+Registers a function with a cron expression. This will extract either the function name
+or the random Id julia assigns to each lambda function.
 """
 macro cron(expression, func)
-    quote 
-        Oxygen.Core.cron($(CONTEXT[].cron.registered_jobs), $(esc(expression)), string($(esc(func))), $(esc(func)))
+    quote
+        Dioxide.Core.cron($(CONTEXT[].cron.registered_jobs), $(esc(expression)), string($(esc(func))), $(esc(func)))
     end
 end
 
@@ -379,12 +379,12 @@ end
 """
     @cron(expression::String, name::String, func::Function)
 
-This variation provides way manually "name" a registered function. This information 
+This variation provides way manually "name" a registered function. This information
 is used by the server on startup to log out all cron jobs.
 """
 macro cron(expression, name, func)
-    quote 
-        Oxygen.Core.cron($(CONTEXT[].cron.registered_jobs), $(esc(expression)), string($(esc(name))), $(esc(func)))
+    quote
+        Dioxide.Core.cron($(CONTEXT[].cron.registered_jobs), $(esc(expression)), string($(esc(name))), $(esc(func)))
     end
 end
 
@@ -397,8 +397,8 @@ end
 Start all registered cron jobs.
 """
 function startcronjobs(ctx::ServerContext)
-    Oxygen.Core.registercronjobs(ctx)
-    Oxygen.Core.startcronjobs(ctx.cron)
+    Dioxide.Core.registercronjobs(ctx)
+    Dioxide.Core.startcronjobs(ctx.cron)
 end
 
 startcronjobs() = startcronjobs(CONTEXT[])
@@ -409,7 +409,7 @@ startcronjobs() = startcronjobs(CONTEXT[])
 
 Stop all running cron jobs.
 """
-stopcronjobs(ctx::ServerContext) = Oxygen.Core.stopcronjobs(ctx.cron)
+stopcronjobs(ctx::ServerContext) = Dioxide.Core.stopcronjobs(ctx.cron)
 stopcronjobs() = stopcronjobs(CONTEXT[])
 
 """
@@ -418,7 +418,7 @@ stopcronjobs() = stopcronjobs(CONTEXT[])
 
 Clear all registered cron jobs.
 """
-clearcronjobs(ctx::ServerContext) = Oxygen.Core.clearcronjobs(ctx.cron)
+clearcronjobs(ctx::ServerContext) = Dioxide.Core.clearcronjobs(ctx.cron)
 clearcronjobs() = clearcronjobs(CONTEXT[])
 
 ### Repeat Task Functions ###
@@ -429,9 +429,9 @@ clearcronjobs() = clearcronjobs(CONTEXT[])
 
 Start all registered repeat tasks.
 """
-function starttasks(context::ServerContext) 
-    Oxygen.Core.registertasks(context)
-    Oxygen.Core.starttasks(context.tasks)
+function starttasks(context::ServerContext)
+    Dioxide.Core.registertasks(context)
+    Dioxide.Core.starttasks(context.tasks)
 end
 
 starttasks() = starttasks(CONTEXT[])
@@ -442,7 +442,7 @@ starttasks() = starttasks(CONTEXT[])
 
 Stop all running repeat tasks.
 """
-stoptasks(context::ServerContext) = Oxygen.Core.stoptasks(context.tasks)
+stoptasks(context::ServerContext) = Dioxide.Core.stoptasks(context.tasks)
 stoptasks() = stoptasks(CONTEXT[])
 
 """
@@ -451,7 +451,7 @@ stoptasks() = stoptasks(CONTEXT[])
 
 Clear all registered repeat tasks.
 """
-cleartasks(context::ServerContext) = Oxygen.Core.cleartasks(context.tasks)
+cleartasks(context::ServerContext) = Dioxide.Core.cleartasks(context.tasks)
 cleartasks() = cleartasks(CONTEXT[])
 
 
@@ -463,7 +463,7 @@ cleartasks() = cleartasks(CONTEXT[])
 
 Terminate the server and stop all running tasks.
 """
-terminate(context::ServerContext) = Oxygen.Core.terminate(context)
+terminate(context::ServerContext) = Dioxide.Core.terminate(context)
 terminate() = terminate(CONTEXT[])
 
 
@@ -472,7 +472,7 @@ terminate() = terminate(CONTEXT[])
 
 for method in [:serve, :terminate, :staticfiles, :dynamicfiles,  :internalrequest]
     eval(quote
-        @doc (@doc(Oxygen.Core.$method)) $method
+        @doc (@doc(Dioxide.Core.$method)) $method
     end)
 end
 
@@ -480,14 +480,14 @@ end
 # Docs Methods
 for method in [:router, :mergeschema]
     eval(quote
-        @doc (@doc(Oxygen.Core.AutoDoc.$method)) $method
+        @doc (@doc(Dioxide.Core.AutoDoc.$method)) $method
     end)
 end
 
 # Repeat Task methods
 for method in [:starttasks, :stoptasks, :cleartasks]
     eval(quote
-        @doc (@doc(Oxygen.Core.RepeatTasks.$method)) $method
+        @doc (@doc(Dioxide.Core.RepeatTasks.$method)) $method
     end)
 end
 
@@ -495,7 +495,6 @@ end
 # Cron methods
 for method in [:startcronjobs, :stopcronjobs, :clearcronjobs]
     eval(quote
-        @doc (@doc(Oxygen.Core.Cron.$method)) $method
+        @doc (@doc(Dioxide.Core.Cron.$method)) $method
     end)
 end
-

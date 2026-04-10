@@ -49,7 +49,7 @@ function load(path::String)
     absolute_path = fullpath(path)
 
     !isfile(absolute_path) && throw("not a valid file")
-    
+
     # Read the file content
     content = read(absolute_path, String)
 
@@ -66,16 +66,16 @@ end
 
 """
     instance()
-Create a new self-containedinstance of the Oxygen module. 
-This done by creating a new unique module at runtime and loading the Oxygen module into it.
-This results in a unique instance of the Oxygen module that can be used independently.
+Create a new self-containedinstance of the Dioxide module.
+This done by creating a new unique module at runtime and loading the Dioxide module into it.
+This results in a unique instance of the Dioxide module that can be used independently.
 """
 function instance()
     # Create the module definition with the macro call for the function definition
     mod_def = Expr(:module, false, gensym(),
         Expr(:block,
             :(using Base),
-            load("Oxygen.jl")
+            load("Dioxide.jl")
         )
     )
     # Evaluate the module definition to actually create it

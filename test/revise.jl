@@ -1,7 +1,7 @@
 module ReviseTest
 
 using Test
-using Oxygen; @oxidize
+using Dioxide; @oxidize
 using ..Constants
 using HTTP
 
@@ -13,7 +13,7 @@ end
 
 error_task = @async begin
     for revise in (:lazy, :eager)
-        @test_throws "You must load Revise.jl before Oxygen.jl" serve(port=PORT, host=HOST, show_errors=false, show_banner=false, access_log=nothing, revise=revise)
+        @test_throws "You must load Revise.jl before Dioxide.jl" serve(port=PORT, host=HOST, show_errors=false, show_banner=false, access_log=nothing, revise=revise)
     end
 end
 
@@ -53,17 +53,16 @@ function handler1(handler)
     end
 end
 
-Oxygen.WAS_LOADED_AFTER_REVISE[] = true
+Dioxide.WAS_LOADED_AFTER_REVISE[] = true
 serve(port=PORT, host=HOST, show_errors=false, show_banner=false, access_log=nothing, revise=:lazy, middleware=[handler1], async=true)
 @test String(HTTP.get("$localhost/").body) == "Ok"
 @test invocation == [1]
 @test Main.Revise.revise_called_count == 1
 # Caveat: We have put the Revise mock in Main, but now can't delete it.
 # Hopefully this doesn't affect any other tests.
-Oxygen.WAS_LOADED_AFTER_REVISE[] = false
+Dioxide.WAS_LOADED_AFTER_REVISE[] = false
 
 terminate()
 println()
 
 end
-

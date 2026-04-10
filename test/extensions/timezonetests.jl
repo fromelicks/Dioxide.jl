@@ -5,7 +5,7 @@ using JSON
 using HTTP
 using Dates
 using TimeZones
-using Oxygen; @oxidize
+using Dioxide; @oxidize
 using ..Constants
 using ..TestUtils
 
@@ -23,7 +23,7 @@ using ..TestUtils
 end
 
 # For all other timezones, the offset is included in the string like this
-@testset "Offset ISO 8601 String Parsing Test" begin 
+@testset "Offset ISO 8601 String Parsing Test" begin
     dt = parse(ZonedDateTime, "2025-02-02T22:25:31.035+07:00")
     @test dt isa ZonedDateTime
     @test year(dt) == 2025
@@ -52,7 +52,7 @@ ctx = CONTEXT[]
 components = ctx.docs.schema["components"]["schemas"]
 paths = ctx.docs.schema["paths"]
 
-@testset "TimeZones component generation check" begin 
+@testset "TimeZones component generation check" begin
     # ensure schemas are present for all types
     @test haskey(components, "TimePayload")
 
@@ -64,7 +64,7 @@ paths = ctx.docs.schema["paths"]
     @test time_payload["properties"]["time"]["format"] == "date-time"
 end
 
-@testset "TimeZones Path param checks" begin 
+@testset "TimeZones Path param checks" begin
     params = paths["/time/{time}"]["get"]["parameters"]
     first_param = first(params)
 
@@ -75,7 +75,7 @@ end
     @test first_param["schema"]["type"] == "string"
 end
 
-@testset "TimeZones Json body checks" begin 
+@testset "TimeZones Json body checks" begin
     req_body = paths["/time"]["post"]["requestBody"]
     @test req_body["content"]["application/json"]["schema"]["type"] == "object"
     @test req_body["content"]["application/json"]["schema"]["allOf"][1]["\$ref"] == "#/components/schemas/TimePayload"
@@ -83,14 +83,14 @@ end
 
 serve(host=HOST, port=PORT, async=true, show_banner=false, access_log=nothing)
 
-@testset "Test ZonedDateTime as a Path Param" begin 
+@testset "Test ZonedDateTime as a Path Param" begin
     r = HTTP.get("$localhost/time/2025-02-02T22:25:31.035+07:00")
     @test r.status == 200
     @test HTTP.header(r, "Content-Type") == "text/plain; charset=utf-8"
     @test text(r) == "current date: 2025-02-02T22:25:31.035+07:00"
 end
 
-@testset "Test ZonedDateTime within a json body" begin 
+@testset "Test ZonedDateTime within a json body" begin
     r = HTTP.post("$localhost/time", body=JSON.json(Dict("time" => "2025-02-02T22:25:31.035+07:00")))
     @test r.status == 200
     @test HTTP.header(r, "Content-Type") == "text/plain; charset=utf-8"

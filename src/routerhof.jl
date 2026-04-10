@@ -60,9 +60,9 @@ function buildmiddleware(key::String, handler::Function, globalmiddleware::Vecto
 end
 
 """
-This function dynamically determines which middleware functions to apply to a request at runtime. 
+This function dynamically determines which middleware functions to apply to a request at runtime.
 If router or route specific middleware is defined, then it's used instead of the globally defined
-middleware. 
+middleware.
 """
 function compose(router::HTTP.Router, cache_lock::ReentrantLock, globalmiddleware::Vector, custommiddleware::Dict, middleware_cache::Dict)
     return function (handler)
@@ -70,7 +70,7 @@ function compose(router::HTTP.Router, cache_lock::ReentrantLock, globalmiddlewar
 
             innerhandler, path, _ = HTTP.Handlers.gethandler(router, req)
 
-            # Check if the current request matches one of our predefined routes 
+            # Check if the current request matches one of our predefined routes
             if innerhandler !== nothing
 
                 # Check if we already have a cached middleware function for this specific route
@@ -80,21 +80,21 @@ function compose(router::HTTP.Router, cache_lock::ReentrantLock, globalmiddlewar
                     return func(req)
                 end
 
-                # Combine all the middleware functions together 
+                # Combine all the middleware functions together
                 strategy = buildmiddleware(key, handler, globalmiddleware, custommiddleware)
-                
+
                 ## Below Double-checked locking is used to reduce the overhead of acquiring a lock
                 if !haskey(middleware_cache, key)
-                    lock(cache_lock) do 
+                    lock(cache_lock) do
                         if !haskey(middleware_cache, key)
                             middleware_cache[key] = strategy
                         end
                     end
                 end
-                
+
                 return strategy(req)
             end
-    
+
             return handler(req)
         end
     end
@@ -120,7 +120,7 @@ end
 
 
 """
-Abstract supertype for higher-order function (HOF) routers in Oxygen.
+Abstract supertype for higher-order function (HOF) routers in Dioxide.
 
 This type serves as the base for `OuterRouter` and `InnerRouter`, enabling composable routing patterns
 with features like prefixes, middleware, tags, intervals, and cron jobs. HOF routers allow building
@@ -132,7 +132,7 @@ abstract type HOFRouter end
 This struct represents the data passed to the top level "router()" call.
 These properties can be shared bewteen any other endpoints that reuse the router
 
-ex.) 
+ex.)
 
 @get router("/repeat/one", interval = 1, tags=["repeat"]) function(req)
     return "one"
@@ -190,7 +190,7 @@ end
 
 function (inner::InnerRouter)(http_method::String)
 
-    # Pull out the "router" level information 
+    # Pull out the "router" level information
     outer = inner.outer
 
     final_path = !isnothing(inner.path) ? join_url_path(outer.prefix, inner.path) : join_url_path(outer.prefix, "")

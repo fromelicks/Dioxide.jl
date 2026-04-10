@@ -1,7 +1,7 @@
 module WGLMakieExt
 
 import HTTP
-import Oxygen: html # import the html function from util so we can override it
+import Dioxide: html # import the html function from util so we can override it
 import Bonito: Page
 import WGLMakie.Makie: FigureLike
 
@@ -20,7 +20,7 @@ function response(content::FigureLike, mime_type::MIME, status::Int, headers::Ve
     io = IOBuffer()
     show(io, mime_type, content)
     body = take!(io)
-    
+
     # format the response
     resp = HTTP.Response(status, headers, body)
     HTTP.setheader(resp, "Content-Type" => string(mime_type))
