@@ -6,7 +6,7 @@ using Dioxide: splitdef, Json
 using Dioxide.Core.Reflection: getsignames, parsetype, kwarg_struct_builder
 
 
-global message = Dict("message" => "Hello, World!")
+message = Dict("message" => "Hello, World!")
 
 struct Person
     name::String

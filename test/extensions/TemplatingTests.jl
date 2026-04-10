@@ -229,7 +229,6 @@ Well, 6000.0 dollars, after taxes.
 
         render = otera("./content/otera_template.html", from_file=true)
         result = render(data)
-        x =  result.body |> String |> clean_output
         @test result.body |> String |> clean_output == expected_output
 
         # with explicit content type

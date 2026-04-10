@@ -1,4 +1,4 @@
-module OxidiseTest
+module OxidizeTest
 
 using Test
 using HTTP

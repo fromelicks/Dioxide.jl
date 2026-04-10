@@ -82,9 +82,6 @@ end
 
 @testset "json() Request struct keyword tests" begin
 
-
-    @testset "json() Request struct keyword tests" begin
-
         req = Request("GET", "/json", [], "{\"message\":[NaN,1.0]}")
         @test isnan(json(req, allownan = true)["message"][1])
         @test !isnan(json(req, allownan = true)["message"][2])
@@ -95,10 +92,8 @@ end
         req = Request("GET", "/json", [], "{\"message\":[null,1.0]}")
         @test isnothing(json(req, allownan = false)["message"][1])
 
-    end
 
-
-    @testset "json() Request stuct keyword with class_type" begin
+    @testset "json() Request struct keyword with class_type" begin
 
         req = Request("GET","/", [],"""{"title": "viscount", "power": NaN}""")
         myjson = json(req, rank, allownan = true)
@@ -179,7 +174,7 @@ end
     end
 
 
-    @testset "json() Response stuct keyword with class_type" begin
+    @testset "json() Response struct keyword with class_type" begin
 
         req = Response("""{"title": "viscount", "power": NaN}""")
         myjson = json(req, rank, allownan = true)

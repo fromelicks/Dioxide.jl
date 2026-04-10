@@ -24,11 +24,9 @@ end
 configdocs("/docs", "/schema")
 
 # mount all files inside the content folder under /static
-#@staticfiles "content"
 staticfiles("content")
 
 # mount files under /dynamic
-#@dynamicfiles "content" "/dynamic"
 dynamicfiles("content", "/dynamic")
 
 # test that trailing system file path separators are allowed
@@ -376,7 +374,7 @@ r = internalrequest(HTTP.Request("GET", "/anyparams/hello"))
 @test text(r) == "hello"
 
 
-# # enums
+# enums
 r = internalrequest(HTTP.Request("GET", "/fruit/1"))
 @test r.status == 200
 
@@ -477,7 +475,7 @@ r = internalrequest(HTTP.Request("PATCH", "/patch"))
 @test text(r) == "patch"
 
 
-# # Query params tests
+# Query params tests
 
 r = internalrequest(HTTP.Request("GET", "/query?message=hello"))
 @test r.status == 200
@@ -514,7 +512,7 @@ r = internalrequest(HTTP.Request("GET", "/static/"))
 @test text(r) == file("content/index.html") |> text
 
 
-# # Body transformation tests
+# Body transformation tests
 
 r = internalrequest(HTTP.Request("GET", "/text", [], "hello there!"))
 @test r.status == 200
@@ -612,17 +610,15 @@ r = internalrequest(HTTP.Request("GET", "/unsupported-struct"))
 @test isdocsenabled() == true
 
 @test_throws "" disabledocs()
-#@test isdocsenabled() == false
 
 enabledocs()
 @test isdocsenabled() == true
 
 terminate()
-#enabledocs()
 @async serve(docs=true, port=PORT, show_errors=false, show_banner=false)
 sleep(5)
 
-# ## Router related tests
+# # Router related tests
 
 # case 1
 r = internalrequest(HTTP.Request("GET", "/math/add/6/5"))
@@ -678,7 +674,7 @@ r = internalrequest(HTTP.Request("POST", "/emptysubpath"))
 # kill any background tasks still running
 stoptasks()
 
-## internal docs and metrics tests
+# internal docs and metrics tests
 
 r = internalrequest(HTTP.Request("GET", "/get"))
 @test r.status == 200
@@ -784,7 +780,7 @@ end
 sleep(1)
 
 # This should be a non-empty string now that the service is running
-@test getexternalurl() == "http://127.0.0.1:6060"
+@test getexternalurl() == "$localhost"
 
 r = internalrequest(HTTP.Request("GET", "/get"))
 @test r.status == 200

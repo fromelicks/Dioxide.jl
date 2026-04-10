@@ -523,7 +523,6 @@ using ..Constants
     end
 
 
-    localhost = "http://127.0.0.1:$PORT"
 
     crondata = Dict("api_value" => 0)
 

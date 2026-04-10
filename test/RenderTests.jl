@@ -1,4 +1,4 @@
-module BodyParserTests
+module RenderTests
 using Test
 using HTTP
 

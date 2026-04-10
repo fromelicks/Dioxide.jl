@@ -1,4 +1,4 @@
-module CairoMakieTests
+module WGLMakieTests
 using HTTP
 using Test
 using Bonito

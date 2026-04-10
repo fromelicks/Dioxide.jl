@@ -1,9 +1,13 @@
 module CairoMakieTests
+
 using HTTP
 using Test
 using CairoMakie: heatmap
+
 using Dioxide; @oxidize
+
 import Dioxide: text
+
 using ..Constants
 
 @testset "CairoMakie Utils" begin

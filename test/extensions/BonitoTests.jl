@@ -1,4 +1,4 @@
-module CairoMakieTests
+module BonitoTests
 using HTTP
 using Test
 using Bonito
