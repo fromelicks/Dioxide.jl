@@ -1,9 +1,9 @@
 module ProjectBasedDemo
 
-using Oxygen; @oxidize
+using Dioxide; @oxidize
 
 @get("/") do req
-    "home" 
+    "home"
 end
 
 @get("/nihao") do req

@@ -1,7 +1,7 @@
 module BonitoExt
 
 import HTTP
-import Oxygen.Util: html # import the html function from util so we can override it
+import Dioxide.Util: html # import the html function from util so we can override it
 import Bonito: Page, App
 
 export html
@@ -19,7 +19,7 @@ function response(content::App, mime_type::MIME, status::Int, headers::Vector)
     io = IOBuffer()
     show(io, mime_type, content)
     body = take!(io)
-    
+
     # format the response
     resp = HTTP.Response(status, headers, body)
     HTTP.setheader(resp, "Content-Type" => string(mime_type))

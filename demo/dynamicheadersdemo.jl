@@ -1,6 +1,6 @@
 module DynamicHeadersDemo
 
-using Oxygen
+using Dioxide
 using HTTP
 
 get("/") do req::HTTP.Request

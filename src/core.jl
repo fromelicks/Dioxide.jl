@@ -15,7 +15,7 @@ import ..WAS_LOADED_AFTER_REVISE
 
 include("errors.jl");       @reexport using .Errors
 include("util.jl");         @reexport using .Util
-include("types.jl");        @reexport using .Types 
+include("types.jl");        @reexport using .Types
 include("constants.jl");    @reexport using .Constants
 include("context.jl");      @reexport using .AppContext
 include("handlers.jl");     @reexport using .Handlers
@@ -31,18 +31,23 @@ include("autodoc.jl");      @reexport using .AutoDoc
 export start, serve, serveparallel, terminate,
     internalrequest, staticfiles, dynamicfiles
 
-oxygen_title = raw"""
-   ____                            
-  / __ \_  ____  ______ ____  ____ 
- / / / / |/_/ / / / __ `/ _ \/ __ \
-/ /_/ />  </ /_/ / /_/ /  __/ / / /
-\____/_/|_|\__, /\__, /\___/_/ /_/ 
-          /____//____/   
+dioxide_title = raw"""
+       _        _        _          _     _      _               _        _            _
+      /\ \     /\ \     /\_\       /\ \ /_/\    /\ \            /\ \     /\ \         /\ \
+     /  \ \____\ \ \   / / /      /  \ \\ \ \   \ \_\           \ \ \   /  \ \____   /  \ \
+    / /\ \_____\\ \ \_/ / /      / /\ \ \\ \ \__/ / /           /\ \_\ / /\ \_____\ / /\ \ \
+   / / /\/___  / \ \___/ /      / / /\ \ \\ \__ \/_/           / /\/_// / /\/___  // / /\ \_\
+  / / /   / / /   \ \ \_/      / / /  \ \_\\/_/\__/\          / / /  / / /   / / // /_/_ \/_/
+ / / /   / / /     \ \ \      / / /   / / / _/\/__\ \        / / /  / / /   / / // /____/\
+/ / /   / / /       \ \ \    / / /   / / / / _/_/\ \ \      / / /  / / /   / / // /\____\/
+\ \ \__/ / /         \ \ \  / / /___/ / / / / /   \ \ \ ___/ / /__ \ \ \__/ / // / /______
+ \ \___\/ /           \ \_\/ / /____\/ / / / /    /_/ //\__\/_/___\ \ \___\/ // / /_______\
+  \/_____/             \/_/\/_________/  \/_/     \_\/ \/_________/  \/_____/ \/__________/
 
 """
 
 function serverwelcome(external_url::String, prefix::Nullable{String}, docs::Bool, metrics::Bool, parallel::Bool, docspath::String)
-    printstyled(oxygen_title, color=:blue, bold=true)
+    printstyled(dioxide_title, color=:blue, bold=true)
     server_url = join_url_path(external_url, prefix)
     @info "📦 Version 1.10.1 (2026-02-24)"
     if !isnothing(prefix)
@@ -63,7 +68,7 @@ function serverwelcome(external_url::String, prefix::Nullable{String}, docs::Boo
             🚨 Interactive threadpool is empty. This can hurt performance when running in parallel mode.
             Try launching julia like \"julia --threads 3,1\" to add 1 thread to the interactive threadpool.
             """
-        end  
+        end
     end
 end
 
@@ -117,7 +122,7 @@ function serve(ctx::ServerContext;
 
     # Set the global path prefix (defaults to nothing)
     ctx.service.prefix[] = prefix isa String ? prefix : nothing
-    
+
     # overwrite docs & schema paths
     ctx.docs.enabled[] = docs
     ctx.docs.docspath[] = docs_path
@@ -132,7 +137,7 @@ function serve(ctx::ServerContext;
             @warn "You are attempting to use Revise with multiple threads. Please note that Revise 3.5.18 and earlier are not threadsafe."
         end
         if !WAS_LOADED_AFTER_REVISE[]
-            error("You must load Revise.jl before Oxygen.jl to use the `revise` option")
+            error("You must load Revise.jl before Dioxide.jl to use the `revise` option")
         end
         if ctx.mod === nothing
             @warn "You are trying to use the `revise` option without @oxidize. Code in the `Main` module, which likely includes your routes, will not be tracked and revised."
@@ -252,7 +257,7 @@ end
 """
     decorate_request(ip::IPAddr)
 
-This function can be used to add additional usefull metadata to the incoming 
+This function can be used to add additional usefull metadata to the incoming
 request context dictionary. At the moment, it just inserts the caller's ip address
 """
 function decorate_request(ip::IPAddr, stream::HTTP.Stream)
@@ -285,8 +290,8 @@ end
 """
     parallel_stream_handler(handle_stream::Function)
 
-This function uses `Threads.@spawn` to schedule a new task on any available thread. 
-Inside this task, `@async` is used for cooperative multitasking, allowing the task to yield during I/O operations. 
+This function uses `Threads.@spawn` to schedule a new task on any available thread.
+Inside this task, `@async` is used for cooperative multitasking, allowing the task to yield during I/O operations.
 """
 function parallel_stream_handler(handle_stream::Function)
     function (stream::HTTP.Stream)
@@ -300,14 +305,14 @@ end
 
 """
 Compose the user & internally defined middleware functions together. Practically, this allows
-users to 'chain' middleware functions like `serve(handler1, handler2, handler3)` when starting their 
+users to 'chain' middleware functions like `serve(handler1, handler2, handler3)` when starting their
 application and have them execute in the order they were passed (left to right) for each incoming request
 """
 function setupmiddleware(ctx::ServerContext; middleware::Vector=[], docs::Bool=true, metrics::Bool=true, serialize::Bool=true, catch_errors::Bool=true, show_errors=true)::Function
 
     # determine if we have any special router or route-specific middleware
     raw_middleware = reverse(middleware)
-    
+
     processed_middleware = process_middleware(ctx, raw_middleware)
 
     custom_middleware = if !isempty(ctx.service.custommiddleware)
@@ -387,7 +392,7 @@ function preprocesskwargs(kwargs)
     # always set to streaming mode (regardless of what was passed)
     kwargs_dict[:stream] = true
 
-    # user passed no loggin preferences - use defualt logging format 
+    # user passed no loggin preferences - use defualt logging format
     if isempty(kwargs_dict) || !haskey(kwargs_dict, :access_log)
         kwargs_dict[:access_log] = logfmt"$time_iso8601 - $remote_addr:$remote_port - \"$request\" $status"
     end
@@ -408,8 +413,8 @@ function internalrequest(ctx::ServerContext, req::HTTP.Request; middleware::Vect
 end
 
 """
-If a global prefix is passed through the serve() function then we want to inject a 
-middleware function to intercept requests and strip off the prefix so it's compatible 
+If a global prefix is passed through the serve() function then we want to inject a
+middleware function to intercept requests and strip off the prefix so it's compatible
 with the actual registered routes - which doesn't include the prefix.
 """
 function PrefixStripMiddleware(prefix::String)
@@ -500,7 +505,7 @@ end
 
 # Case 1: If we are given a string - just return it
 function parse_route(::String, route::String) :: String
-    return route 
+    return route
 end
 
 # Case 2: Call OuterRouter with default args to get InnerRouter, then call with http_method
@@ -525,7 +530,7 @@ function parse_func_params(route::String, func::Function)
         4. extractors can be used alongside traditional path & query params
     """
 
-    info = splitdef(func, start=2) # skip the identifying first arg 
+    info = splitdef(func, start=2) # skip the identifying first arg
 
     # collect path param definitions from the route string
     hasBraces = r"({)|(})"
@@ -643,7 +648,7 @@ end
 
 
 """
-This registers a route wihout generating any documentation for it. Used primarily for internal routes like 
+This registers a route wihout generating any documentation for it. Used primarily for internal routes like
 docs and metrics
 """
 function register_internal(ctx::ServerContext, router::Router, httpmethod::String, route::Union{String,HOFRouter}, func::Function)
@@ -657,7 +662,7 @@ end
 
 
 """
-Generate the parser strategy to apply to incoming requests. It will return a function 
+Generate the parser strategy to apply to incoming requests. It will return a function
 which accepts a HTTP.Request and returns a Vector of the parsed parameters
 """
 function create_param_parser(ctx::ServerContext, func_details)
@@ -668,7 +673,7 @@ function create_param_parser(ctx::ServerContext, func_details)
     strategies = Vector{Function}()
 
     """
-    Listed below are the different parsing strategies that can 
+    Listed below are the different parsing strategies that can
     be used on incoming HTTP Requests
     """
 
@@ -700,7 +705,7 @@ function create_param_parser(ctx::ServerContext, func_details)
     end
 
     """
-    Figure out which strategy to use for each parameter, 
+    Figure out which strategy to use for each parameter,
     based on the parameter's type, name, and position
     """
     for param in info.sig
@@ -790,7 +795,7 @@ function prefix_schema_paths(schema::Dict, prefix::Nullable{String})
     end
 end
 
-# add the swagger and swagger/schema routes 
+# add the swagger and swagger/schema routes
 function setupdocs(ctx::ServerContext, router::Router, schema::Dict, docspath::String, schemapath::String)
     full_schema = "$docspath$schemapath"
 
@@ -812,7 +817,7 @@ function setupmetrics(context::ServerContext)
     setupmetrics(context, context.docs.router[], context.service.history, context.docs.docspath[], context.service.history_lock)
 end
 
-# add the swagger and swagger/schema routes 
+# add the swagger and swagger/schema routes
 function setupmetrics(ctx::ServerContext, router::Router, history::History, docspath::String, history_lock::ReentrantLock)
 
     # If a global prefix is assigned, then we need to make sure we inject the prefixes into the source url as well.
@@ -869,7 +874,7 @@ end
 """
     staticfiles(folder::String, mountdir::String; headers::Vector{Pair{String,String}}=[], loadfile::Union{Function,Nothing}=nothing)
 
-Mount all files inside the /static folder (or user defined mount point). 
+Mount all files inside the /static folder (or user defined mount point).
 The `headers` array will get applied to all mounted files
 """
 function staticfiles(
@@ -880,7 +885,7 @@ function staticfiles(
     headers::Vector=[],
     loadfile::Nullable{Function}=nothing
 )
-    # remove the leading slash 
+    # remove the leading slash
     if first(mountdir) == '/'
         mountdir = mountdir[2:end]
     end
@@ -895,7 +900,7 @@ end
 """
     dynamicfiles(folder::String, mountdir::String; headers::Vector{Pair{String,String}}=[], loadfile::Union{Function,Nothing}=nothing)
 
-Mount all files inside the /static folder (or user defined mount point), 
+Mount all files inside the /static folder (or user defined mount point),
 but files are re-read on each request. The `headers` array will get applied to all mounted files
 """
 function dynamicfiles(
@@ -906,7 +911,7 @@ function dynamicfiles(
     headers::Vector=[],
     loadfile::Nullable{Function}=nothing
 )
-    # remove the leading slash 
+    # remove the leading slash
     if first(mountdir) == '/'
         mountdir = mountdir[2:end]
     end

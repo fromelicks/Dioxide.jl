@@ -2,7 +2,7 @@
 
 If you are building an application or a web API, it's rarely the case that you can put everything on a single file.
 
-As your application grows you'll need to spread your application's logic across multiple files. Oxygen provides some tools to help you do this while staying organized.
+As your application grows you'll need to spread your application's logic across multiple files. Dioxide provides some tools to help you do this while staying organized.
 
 Let's say you have an application that looks something like this:
 
@@ -27,7 +27,7 @@ The `router()` function is an HOF (higher order function) that allows you to reu
 Because the generated router is just a function, they can be exported and shared across multiple files & modules.
 
 ```julia
-using Oxygen
+using Dioxide
 
 math = router("/math", tags=["math"])
 
@@ -49,7 +49,7 @@ By using the hello router in both endpoints, it passes along all the properties 
 /math/divide/{a}/{b}
 ```
 
-Both endpoints in this case will be tagged to the `math` tag and the `/multiply` endpoint will have an additional tag appended just to this endpoint called `multiplication`. These tags are used by Oxygen when auto-generating the documentation to organize it by separating the endpoints into sections based off their tags. 
+Both endpoints in this case will be tagged to the `math` tag and the `/multiply` endpoint will have an additional tag appended just to this endpoint called `multiplication`. These tags are used by Dioxide when auto-generating the documentation to organize it by separating the endpoints into sections based off their tags. 
 
 
 ## Middleware & `router()`
@@ -194,7 +194,7 @@ a request handler on a set interval (in seconds).
 In the example below, the `/repeat/hello` endpoint is called every 0.5 seconds and `"hello"` is printed to the console each time.
 
 ```julia
-using Oxygen
+using Dioxide
 
 repeat = router("/repeat", interval=0.5, tags=["repeat"])
 
@@ -215,7 +215,7 @@ If you want to call an endpoint with parameters on a set interval, you're better
 
 ```julia
 using HTTP
-using Oxygen
+using Dioxide
 
 repeat = router("/repeat", interval=1.5, tags=["repeat"])
 

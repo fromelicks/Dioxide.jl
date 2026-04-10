@@ -45,7 +45,7 @@ Now back to our web example. Lets answer those questions:
 Since we will only be fetching data and not creating/updating/deleting anything, that means we will want to setup a `GET` route for our api to handle this type of action.
 
 ```julia
-using Oxygen
+using Dioxide
 using HTTP
 
 @get "/weather/alerts/{state}" function(req::HTTP.Request, state::String)

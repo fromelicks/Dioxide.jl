@@ -1,14 +1,14 @@
-module SwaggerDemo 
+module SwaggerDemo
 
-using Oxygen
+using Dioxide
 using HTTP
 using SwaggerMarkdown
 using JSON
 using Dates
 
 @enum Fruit apple=1 orange=2 kiwi=3
-struct Person 
-  name  :: String 
+struct Person
+  name  :: String
   age   :: Int8
 end
 

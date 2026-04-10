@@ -1,10 +1,10 @@
 module CORSMiddlewareTests
 
-module RouterLevelTests 
+module RouterLevelTests
 
     using Test
     using HTTP
-    using Oxygen; @oxidize
+    using Dioxide; @oxidize
     using ...Constants
 
     # Set up router with CORS middleware (default config)
@@ -15,8 +15,8 @@ module RouterLevelTests
 
     # Custom config: allow_credentials and max_age
     custom_router = router("/customcors", middleware=[Cors(allowed_origins=["https://example.com"], allow_credentials=true, max_age=600)])
-    @route ["GET", "OPTIONS"] custom_router("/test") function() 
-        return "custom" 
+    @route ["GET", "OPTIONS"] custom_router("/test") function()
+        return "custom"
     end
 
     # Start server for tests
@@ -69,7 +69,7 @@ module GlobalCorsTests
 
     using Test
     using HTTP
-    using Oxygen; @oxidize
+    using Dioxide; @oxidize
     using ...Constants
 
     @get "/hello" function()

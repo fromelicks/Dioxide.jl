@@ -6,14 +6,14 @@ using HTTP
 using Suppressor
 using ProtoBuf
 using ..Constants
-using Oxygen; @oxidize
-using Oxygen: extract, Param, LazyRequest, Extractor, ProtoBuffer, isbodyparam
+using Dioxide; @oxidize
+using Dioxide: extract, Param, LazyRequest, Extractor, ProtoBuffer, isbodyparam
 
 # extend the built-in validate function
-import Oxygen: validate
+import Dioxide: validate
 
 include("extensions/protobuf/messages/test_pb.jl")
-using .test_pb: MyMessage 
+using .test_pb: MyMessage
 
 struct Person
     name::String
@@ -28,7 +28,7 @@ end
 # Add a lower bound to age with a global validator
 validate(p::Person) = p.age >= 0
 
-@testset "Extactor builder sytnax" begin 
+@testset "Extactor builder sytnax" begin
 
     @test Json{Person}(x -> x.age >= 25) isa Extractor
 
@@ -41,7 +41,7 @@ validate(p::Person) = p.age >= 0
     @test Json(p, x -> x.age >= 25) isa Extractor
 end
 
-@testset "JSON extract" begin 
+@testset "JSON extract" begin
     req = HTTP.Request("GET", "/", [], """{"name": "joe", "age": 25}""")
     param = Param(:person, Json{Person}, missing, false)
     p = extract(param, LazyRequest(request=req)).payload
@@ -49,7 +49,7 @@ end
     @test p.age == 25
 end
 
-@testset "kwarg_struct_builder Nested test" begin 
+@testset "kwarg_struct_builder Nested test" begin
     req = HTTP.Request("GET", "/", [], """
     {
         "address": "123 main street",
@@ -68,12 +68,12 @@ end
     @test p.owner.age == 25
 end
 
-@testset "isbodyparam tests" begin 
+@testset "isbodyparam tests" begin
     param = Param(:person, Json{Home}, missing, false)
     @test isbodyparam(param) == true
 end
 
-@testset "Partial JSON extract" begin 
+@testset "Partial JSON extract" begin
     req = HTTP.Request("GET", "/", [], """{ "person": {"name": "joe", "age": 25} }""")
     param = Param(:person, JsonFragment{Person}, missing, false)
     p = extract(param, LazyRequest(request=req)).payload
@@ -82,7 +82,7 @@ end
 end
 
 
-@testset "Form extract" begin 
+@testset "Form extract" begin
     req = HTTP.Request("GET", "/", [], """name=joe&age=25""")
     param = Param(:form, Form{Person}, missing, false)
     p = extract(param, LazyRequest(request=req)).payload
@@ -93,18 +93,18 @@ end
     # Test that negative age trips the global validator
     req = HTTP.Request("GET", "/", [], """name=joe&age=-4""")
     param = Param(:form, Form{Person}, missing, false)
-    @test_throws Oxygen.Core.Errors.ValidationError extract(param, LazyRequest(request=req))
+    @test_throws Dioxide.Core.Errors.ValidationError extract(param, LazyRequest(request=req))
 
 
     # Test that age < 25 trips the local validator
     req = HTTP.Request("GET", "/", [], """name=joe&age=10""")
     default_value = Form{Person}(x -> x.age > 25)
     param = Param(:form, Form{Person}, default_value, true)
-    @test_throws Oxygen.Core.Errors.ValidationError extract(param, LazyRequest(request=req))
+    @test_throws Dioxide.Core.Errors.ValidationError extract(param, LazyRequest(request=req))
 end
 
 
-@testset "Path extract" begin 
+@testset "Path extract" begin
     req = HTTP.Request("GET", "/person/john/20", [])
     req.context[:params] = Dict("name" => "john", "age" => "20") # simulate path params
 
@@ -115,7 +115,7 @@ end
 end
 
 
-@testset "Query extract" begin 
+@testset "Query extract" begin
     req = HTTP.Request("GET", "/person?name=joe&age=30", [])
     param = Param(:query, Query{Person}, missing, false)
     p = extract(param, LazyRequest(request=req)).payload
@@ -131,7 +131,7 @@ end
     @test p.age == 30
 end
 
-@testset "Header extract" begin 
+@testset "Header extract" begin
     req = HTTP.Request("GET", "/person", ["name" => "joe", "age" => "19"])
     param = Param(:header, Header{Person}, missing, false)
     p = extract(param, LazyRequest(request=req)).payload
@@ -140,7 +140,7 @@ end
 end
 
 
-@testset "Body extract" begin 
+@testset "Body extract" begin
 
     # Parse Float64 from body
     req = HTTP.Request("GET", "/", [], "3.14")
@@ -171,9 +171,9 @@ struct Parameters
     b::Int
 end
 
-@testset "Api tests" begin 
+@testset "Api tests" begin
 
-    get("/") do 
+    get("/") do
         text("home")
     end
 
@@ -200,7 +200,7 @@ end
     @post "/json" function(req, data = Json{PersonWithDefault}(s -> s.value < 10))
         return data.payload
     end
- 
+
     post("/protobuf") do req, data::ProtoBuffer{MyMessage}
         return  protobuf(data.payload)
     end
@@ -232,7 +232,7 @@ end
     data = json(r)
     @test data["limit"] == 10
     @test data["skip"] == 25
-    
+
     r = internalrequest(HTTP.Request("POST", "/body/string", [], """Hello World!"""))
     @test r.status == 200
     @test text(r) == "Hello World!"
@@ -241,7 +241,7 @@ end
     @test r.status == 200
     @test parse(Float64, text(r)) == 3.14
 
-    @suppress_err begin 
+    @suppress_err begin
         # should fail since we are missing query params
         r = internalrequest(HTTP.Request("GET", "/path/add/3/7"))
         @test r.status == 400
@@ -253,13 +253,13 @@ end
     @test data["limit"] == 10
     @test data["skip"] == 33
 
-    @suppress_err begin 
+    @suppress_err begin
         # should fail since we are missing query params
         r = internalrequest(HTTP.Request("GET", "/headers", ["limit" => "3"], ""))
         @test r.status == 400
     end
 
-    @suppress_err begin 
+    @suppress_err begin
         # value is higher than the limit set in the validator
         r = internalrequest(HTTP.Request("POST", "/json", [], """
         {

@@ -2,7 +2,7 @@ module AuthMiddlewareTests
 
 using Test
 using HTTP
-using Oxygen; @oxidize
+using Dioxide; @oxidize
 using ..Constants
 
 good_token = "goodtoken"

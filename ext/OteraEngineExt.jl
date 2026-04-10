@@ -4,8 +4,8 @@ using HTTP
 using MIMEs
 using OteraEngine
 
-import Oxygen: otera
-import Oxygen.Util: response
+import Dioxide: otera
+import Dioxide.Util: response
 
 export otera
 
@@ -28,7 +28,7 @@ function otera(template::String; mime_type=nothing, from_file=false, kwargs...)
         if mime_is_known
             return open(io -> otera(io; mime_type=mime_type, kwargs...), template)
         else
-            # deterime the mime type based on the extension type 
+            # deterime the mime type based on the extension type
             content_type = mime_from_path(template, MIME"application/octet-stream"()) |> contenttype_from_mime
             return open(io -> otera(io; mime_type=content_type, kwargs...), template)
         end
@@ -61,7 +61,7 @@ function otera(file::IO; mime_type=nothing, kwargs...)
     template = read(file, String)
     mime_is_known = !isnothing(mime_type)
     tmp = Template(template, path=false; kwargs...)
-    
+
     return function(data = nothing; status=200, headers=[], template_kwargs...)
         combined_kwargs = Dict{Symbol, Any}(template_kwargs)
         if data !== nothing

@@ -1,9 +1,9 @@
 module ProtoBufExt
 
 import HTTP
-import Oxygen: ProtoBuffer, protobuf
-import Oxygen.Types: Param, LazyRequest
-import Oxygen.Extractors: Extractor, extract, try_validate, safe_extract
+import Dioxide: ProtoBuffer, protobuf
+import Dioxide.Types: Param, LazyRequest
+import Dioxide.Extractors: Extractor, extract, try_validate, safe_extract
 import ProtoBuf: encode, decode, ProtoDecoder, ProtoEncoder
 
 export protobuf, extract
@@ -84,7 +84,7 @@ end
 Extracts a Protobuf message from a request and converts it into a custom struct
 """
 function extract(param::Param{ProtoBuffer{T}}, request::LazyRequest) :: ProtoBuffer{T} where {T}
-    instance = safe_extract(param) do 
+    instance = safe_extract(param) do
         protobuf(request.request, T)
     end
     valid_instance = try_validate(param, instance)

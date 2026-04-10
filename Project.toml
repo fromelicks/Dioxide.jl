@@ -1,7 +1,7 @@
-name = "Oxygen"
-uuid = "df9a0d86-3283-4920-82dc-4555fc0d1d8b"
+name = "Dioxide"
+uuid = "87e48eae-8a39-483b-a0a8-ea1ee7435614"
 authors = ["Nathan Ortega <nate.ortega95@gmail.com>"]
-repo = "https://github.com/OxygenFramework/Oxygen.jl.git"
+repo = "https://github.com/fromelicks/Dioxide.jl.git"
 version = "1.10.1"
 
 [deps]

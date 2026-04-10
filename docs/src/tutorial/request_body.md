@@ -33,6 +33,6 @@ end
 end
 ```
 
-When converting JSON into struct's Oxygen will throw an error if the request body doesn't match the struct, all properties need to be visible and match the right type. 
+When converting JSON into struct's Dioxide will throw an error if the request body doesn't match the struct, all properties need to be visible and match the right type. 
 
 If you don't pass a struct to convert the JSON into, then it will convert the JSON into a Julia Dictionary. This has the benefit of being able to take JSON of any shape which is helpful when your data can change shape or is unknown. 

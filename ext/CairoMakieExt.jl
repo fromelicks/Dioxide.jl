@@ -2,8 +2,8 @@ module CairoMakieExt
 
 import HTTP
 import CairoMakie: Figure
-import Oxygen.Util: html # import the html function from util so we can override it
-import Oxygen: png, svg, pdf
+import Dioxide.Util: html # import the html function from util so we can override it
+import Dioxide: png, svg, pdf
 
 export png, svg, pdf, html
 
@@ -20,7 +20,7 @@ function response(fig::Figure, mime_type::MIME, status::Int, headers::Vector) ::
     io = IOBuffer()
     show(io, mime_type, fig)
     body = take!(io)
-    
+
     # format the response
     resp = HTTP.Response(status, headers, body)
     HTTP.setheader(resp, "Content-Type" => string(mime_type))

@@ -1,32 +1,33 @@
-# Oxygen.jl
+# Dioxide.jl
 
 ```@raw html
 <div>
   </br>
-  <p align="center"><img src="oxygen.png" width="20%"></p>
+  <p align="center"><img src="dioxide.png" width="20%"></p>
   <p align="center">
-    <strong>A breath of fresh air for programming web apps in Julia.</strong>
+    <strong>A breath of fresh superoxides for all your 💥reactive💥 needs.</strong>
   </p>
   <p align="center">
-    <a href='https://juliahub.com/ui/Packages/General/Oxygen'><img src='https://juliahub.com/docs/General/Oxygen/stable/version.svg' alt='Version' /></a>
-    <a href='https://oxygenframework.github.io/Oxygen.jl/stable/'><img src='https://img.shields.io/badge/docs-stable-blue.svg' alt='documentation stable' /></a>
-    <a href='https://github.com/OxygenFramework/Oxygen.jl/actions/workflows/ci.yml'><img src='https://github.com/OxygenFramework/Oxygen.jl/actions/workflows/ci.yml/badge.svg' alt='Build Status' /></a>
-    <a href='https://coveralls.io/github/OxygenFramework/Oxygen.jl?branch=master'><img src='https://coveralls.io/repos/github/OxygenFramework/Oxygen.jl/badge.svg?branch=master' alt='Coverage Status' /></a>
-    <!-- <a href='https://codecov.io/gh/OxygenFramework/Oxygen.jl'><img src='https://codecov.io/gh/OxygenFramework/Oxygen.jl/branch/master/graph/badge.svg' alt='Coverage Status' /></a> -->
+    <!-- <a href='https://juliahub.com/ui/Packages/General/Dioxide'><img src='https://juliahub.com/docs/General/Dioxide/stable/version.svg' alt='Version' /></a> -->
+    <!-- <a href='https://oxygenframework.github.io/Dioxide.jl/stable/'><img src='https://img.shields.io/badge/docs-stable-blue.svg' alt='documentation stable' /></a> -->
+    <a href='https://github.com/fromelicks/Dioxide.jl/actions/workflows/ci.yml'><img src='https://github.com/fromelicks/Dioxide.jl/actions/workflows/ci.yml/badge.svg' alt='Build Status' /></a>
+    <!-- <a href='https://coveralls.io/github/fromelicks/Dioxide.jl?branch=master'><img src='https://coveralls.io/repos/github/fromelicks/Dioxide.jl/badge.svg?branch=master' alt='Coverage Status' /></a> -->
+    <a href='https://codecov.io/gh/fromelicks/Dioxide.jl'><img src='https://codecov.io/gh/fromelicks/Dioxide.jl/branch/master/graph/badge.svg' alt='Coverage Status' /></a>
   </p>
 </div>
 ```
 
 ## About
-Oxygen is a micro-framework built on top of the HTTP.jl library. 
+
+Dioxide is a micro-framework built on top of the HTTP.jl library.
 Breathe easy knowing you can quickly spin up a web server with abstractions you're already familiar with.
 
 ## Contact
 
 Need Help? Feel free to reach out on our social media channels.
 
-[![Chat on Discord](https://img.shields.io/badge/chat-Discord-7289DA?logo=discord)](https://discord.gg/g5dmzRkdAR) 
-[![Discuss on GitHub](https://img.shields.io/badge/discussions-GitHub-333333?logo=github)](https://github.com/OxygenFramework/Oxygen.jl/discussions)
+[![Chat on Discord](https://img.shields.io/badge/chat-Discord-7289DA?logo=discord)](https://discord.gg/g5dmzRkdAR)
+[![Discuss on GitHub](https://img.shields.io/badge/discussions-GitHub-333333?logo=github)](https://github.com/fromelicks/Dioxide.jl/discussions)
 
 ## Features
 
@@ -54,14 +55,15 @@ Need Help? Feel free to reach out on our social media channels.
 ## Installation
 
 ```julia
-pkg> add Oxygen
+pkg> add Dioxide
 ```
 
 ## Minimalistic Example
 
 Create a web-server with very few lines of code
+
 ```julia
-using Oxygen
+using Dioxide
 using HTTP
 
 @get "/greet" function(req::HTTP.Request)
@@ -71,17 +73,16 @@ end
 # start the web server
 serve()
 ```
+
 ## Handlers
 
-Handlers are used to connect your code to the server in a clean & straightforward way. 
+Handlers are used to connect your code to the server in a clean & straightforward way.
 They assign a url to a function and invoke the function when an incoming request matches that url.
-
 
 - Handlers can be imported from other modules and distributed across multiple files for better organization and modularity
 - All handlers have equivalent macro & function implementations and support `do..end` block syntax
 - The type of first argument is used to identify what kind of handler is being registered
 - This package assumes it's a `Request` handler by default when no type information is provided
-
 
 There are 3 types of supported handlers:
 
@@ -91,7 +92,7 @@ There are 3 types of supported handlers:
 
 ```julia
 using HTTP
-using Oxygen
+using Dioxide
 
 # Request Handler
 @get "/" function(req::HTTP.Request)
@@ -110,6 +111,7 @@ end
 ```
 
 They are just functions which means there are many ways that they can be expressed and defined. Below is an example of several different ways you can express and assign a `Request` handler.
+
 ```julia
 @get "/greet" function()
     "hello world!"
@@ -137,8 +139,9 @@ end
 
 <details>
     <summary><b>More Handler Docs</b></summary>
-    
+
 ### Request Handlers
+
 Request handlers are used to handle HTTP requests. They are defined using macros or their function equivalents, and accept a `HTTP.Request` object as the first argument. These handlers support both function and do-block syntax.
 
 - The default Handler when no type information is provided
@@ -146,25 +149,26 @@ Request handlers are used to handle HTTP requests. They are defined using macros
 - Routing Functions: `get()`, `post()`, `put()`, `patch()`, `delete()`, `route()`
 
 ### Stream Handlers
+
 Stream handlers are used to stream data. They are defined using the `@stream` macro or the `stream()` function and accept a `HTTP.Stream` object as the first argument. These handlers support both function and do-block syntax.
 
 - `@stream` and `stream()` don't require a type definition on the first argument, they assume it's a stream.
 - `Stream` handlers can be assigned with standard routing macros & functions: `@get`, `@post`, etc
-- You need to explicitly include the type definition so Oxygen can identify this as a `Stream` handler
+- You need to explicitly include the type definition so Dioxide can identify this as a `Stream` handler
 
 ### Websocket Handlers
+
 Websocket handlers are used to handle websocket connections. They are defined using the `@websocket` macro or the `websocket()` function and accept a `HTTP.WebSocket` object as the first argument. These handlers support both function and do-block syntax.
 
 - `@websocket` and `websocket()` don't require a type definition on the first argument, they assume it's a websocket.
-- `Websocket` handlers can also be assigned with the `@get` macro or `get()` function, because the websocket protocol requires a `GET` request to initiate the handshake. 
-- You need to explicitly include the type definition so Oxygen can identify this as a `Websocket` handler
+- `Websocket` handlers can also be assigned with the `@get` macro or `get()` function, because the websocket protocol requires a `GET` request to initiate the handshake.
+- You need to explicitly include the type definition so Dioxide can identify this as a `Websocket` handler
 
 </details>
 
-
 ## Routing Macro & Function Syntax
 
-There are two primary ways to register your request handlers: the standard routing macros or the routing functions which utilize the do-block syntax. 
+There are two primary ways to register your request handlers: the standard routing macros or the routing functions which utilize the do-block syntax.
 
 For each routing macro, we now have a an equivalent routing function
 
@@ -194,7 +198,7 @@ end
 
 ## Render Functions
 
-Oxygen, by default, automatically identifies the Content-Type of the return value from a request handler when building a Response.
+Dioxide, by default, automatically identifies the Content-Type of the return value from a request handler when building a Response.
 This default functionality is quite useful, but it does have an impact on performance. In situations where the return type is known,
 It's recommended to use one of the pre-existing render functions to speed things up.
 
@@ -204,7 +208,7 @@ Here's a list of the currently supported render functions:
 Below is an example of how to use these functions:
 
 ```julia
-using Oxygen 
+using Dioxide 
 
 get("/html") do 
     html("<h1>Hello World</h1>")
@@ -221,16 +225,17 @@ end
 serve()
 ```
 
-In most cases, these functions accept plain strings as inputs. The only exceptions are the `binary` function, which accepts a `Vector{UInt8}`, and the `json` function which accepts any serializable type. 
+In most cases, these functions accept plain strings as inputs. The only exceptions are the `binary` function, which accepts a `Vector{UInt8}`, and the `json` function which accepts any serializable type.
+
 - Each render function accepts a status and custom headers.
 - The Content-Type and Content-Length headers are automatically set by these render functions
 
-
 ## Path parameters
 
-Path parameters are declared with braces and are passed directly to your request handler. 
+Path parameters are declared with braces and are passed directly to your request handler.
+
 ```julia
-using Oxygen
+using Dioxide
 
 # use path params without type definitions (defaults to Strings)
 @get "/add/{a}/{b}" function(req, a, b)
@@ -253,7 +258,6 @@ serve()
 
 ## Query parameters
 
-
 Query parameters can be declared directly inside of your handlers signature. Any parameter that isn't mentioned inside the route path is assumed to be a query parameter.
 
 - If a default value is not provided, it's assumed to be a required parameter
@@ -264,7 +268,7 @@ Query parameters can be declared directly inside of your handlers signature. Any
 end
 ```
 
-Alternatively, you can use the `queryparams()` function to extract the raw values from the url as a dictionary. 
+Alternatively, you can use the `queryparams()` function to extract the raw values from the url as a dictionary.
 
 ```julia
 @get "/query" function(req::HTTP.Request)
@@ -275,8 +279,9 @@ end
 ## HTML Forms
 
 Use the `formdata()` function to extract and parse the form data from the body of a request. This function returns a dictionary of key-value pairs from the form
+
 ```julia
-using Oxygen
+using Dioxide
 
 # Setup a basic form
 @get "/" function()
@@ -305,7 +310,7 @@ serve()
 All objects are automatically deserialized into JSON using the JSON3 library
 
 ```julia
-using Oxygen
+using Dioxide
 using HTTP
 
 @get "/data" function(req::HTTP.Request)
@@ -317,10 +322,11 @@ serve()
 ```
 
 ## Deserialize & Serialize custom structs
-Oxygen provides out-of-the-box serialization & deserialization for all objects and structs using the JSON.jl package
+
+Dioxide provides out-of-the-box serialization & deserialization for all objects and structs using the JSON.jl package
 
 ```julia
-using Oxygen
+using Dioxide
 using HTTP
 
 struct Animal
@@ -347,7 +353,7 @@ serve()
 
 ## Extractors
 
-Oxygen comes with several built-in extractors designed to reduce the amount of boilerplate required to serialize inputs to your handler functions. By simply defining a struct and specifying the data source, these extractors streamline the process of data ingestion & validation through a uniform api.
+Dioxide comes with several built-in extractors designed to reduce the amount of boilerplate required to serialize inputs to your handler functions. By simply defining a struct and specifying the data source, these extractors streamline the process of data ingestion & validation through a uniform api.
 
 - The serialized data is accessible through the `payload` property
 - Can be used alongside other parameters and extractors
@@ -358,14 +364,13 @@ Oxygen comes with several built-in extractors designed to reduce the amount of b
 Supported Extractors:
 
 - `Path` - extracts from path parameters
-- `Query` - extracts from query parameters, 
+- `Query` - extracts from query parameters,
 - `Header` - extracts from request headers
 - `Form` - extracts form data from the request body
 - `Body` - serializes the entire request body to a given type (String, Float64, etc..)
 - `ProtoBuffer` - extracts the `ProtoBuf` message from the request body (available through a package extension)
 - `Json` - extracts json from the request body
 - `JsonFragment` - extracts a "fragment" of the json body using the parameter name to identify and extract the corresponding top-level key
-
 
 #### Using Extractors & Parameters
 
@@ -399,6 +404,7 @@ end
 ```
 
 #### Nullable Types
+
 You can indicate that a field may be null by declaring it as a Union type with `Nothing`.
 > **Note:** While the serializer can handle type `::Union{T,Missing}` it will fail if a default value of `missing` provided. Instead use `::Union{T,Nothing} = nothing`.
 
@@ -418,10 +424,10 @@ end
 On top of serializing incoming data, you can also define your own validation rules by using the `validate` function. In the example below we show how to use both `global` and `local` validators in your code.
 
 - Validators are completely optional
-- During the validation phase, oxygen will call the `global` validator before running a `local` validator.
+- During the validation phase, Dioxide will call the `global` validator before running a `local` validator.
 
 ```julia
-import Oxygen: validate
+import Dioxide: validate
 
 struct Person
     name::String
@@ -445,25 +451,26 @@ end
 
 ## Application Context
 
-Most applications at some point will need to rely on some shared global state across the codebase. 
-This usually comes in the form of a shared database connection pool or some other in memory store. 
-Oxygen provides a `context` argument which acts as a free spot for developers to store any objects that 
+Most applications at some point will need to rely on some shared global state across the codebase.
+This usually comes in the form of a shared database connection pool or some other in memory store.
+Dioxide provides a `context` argument which acts as a free spot for developers to store any objects that
 should be available throughout the lifetime of an application.
 
 There are three primary ways to get access to your application context
+
 - Injected into any request handler using the `Context` struct.
 - The `context` keyword argument in a function handler
-- Through the `context()` function 
+- Through the `context()` function
 
-*There are no built-in data race protections*, but this is intentional. Not all applications have the same requirements, 
+*There are no built-in data race protections*, but this is intentional. Not all applications have the same requirements,
 so it's up to the developer to decide how to best handle this. For those who need to share mutable state across multiple
 threads I'd recommend looking into using `Actors`, `Channels`, or `ReentrantLocks` to handle this quickly.
 
-Below is a simplified example where we store a `Person` as the application context to show how things are 
+Below is a simplified example where we store a `Person` as the application context to show how things are
 connected and shared.
 
 ```julia
-using Oxygen
+using Dioxide
 
 struct Person
     name::String
@@ -496,11 +503,12 @@ serve(context=person)
 
 ## Interpolating variables into endpoints
 
-You can interpolate variables directly into the paths, which makes dynamically registering routes a breeze 
+You can interpolate variables directly into the paths, which makes dynamically registering routes a breeze
 
 (Thanks to @anandijain for the idea)
+
 ```julia
-using Oxygen
+using Dioxide
 
 operations = Dict("add" => +, "multiply" => *)
 for (pathname, operator) in operations
@@ -512,21 +520,24 @@ end
 # start the web server
 serve()
 ```
+
 ## Routers
 
 The `router()` function is an HOF (higher order function) that allows you to reuse the same path prefix & properties across multiple endpoints. This is helpful when your api starts to grow and you want to keep your path operations organized.
 
 Below are the arguments the `router()` function can take:
+
 ```julia
 router(prefix::String; tags::Vector, middleware::Vector, interval::Real, cron::String)
 ```
+
 - `tags` - are used to organize endpoints in the autogenerated docs
 - `middleware` - is used to setup router & route-specific middleware
 - `interval` - is used to support repeat actions (*calling a request handler on a set interval in seconds*)
 - `cron` - is used to specify a cron expression that determines when to call the request handler.
 
 ```julia
-using Oxygen
+using Dioxide
 
 # Any routes that use this router will be automatically grouped 
 # under the 'math' tag in the autogenerated documenation
@@ -544,16 +555,18 @@ end
 serve()
 ```
 
-## Cron Scheduling 
+## Cron Scheduling
 
-Oxygen comes with a built-in cron scheduling system that allows you to call endpoints and functions automatically when the cron expression matches the current time.
+Dioxide comes with a built-in cron scheduling system that allows you to call endpoints and functions automatically when the cron expression matches the current time.
 
 When a job is scheduled, a new task is created and runs in the background. Each task uses its given cron expression and the current time to determine how long it needs to sleep before it can execute.
 
-The cron parser in Oxygen is based on the same specifications as the one used in Spring. You can find more information about this on the [Spring Cron Expressions](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/support/CronExpression.html) page.
+The cron parser in Dioxide is based on the same specifications as the one used in Spring. You can find more information about this on the [Spring Cron Expressions](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/support/CronExpression.html) page.
 
 ### Cron Expression Syntax
+
 The following is a breakdown of what each parameter in our cron expression represents. While our specification closely resembles the one defined by Spring, it's not an exact 1-to-1 match.
+
 ```
 The string has six single space-separated time and date fields:
 
@@ -567,7 +580,8 @@ The string has six single space-separated time and date fields:
  │ │ │ │ │ │
  * * * * * *
 ```
-Partial expressions are also supported, which means that subsequent expressions can be left out (they are defaulted to `'*'`). 
+
+Partial expressions are also supported, which means that subsequent expressions can be left out (they are defaulted to `'*'`).
 
 ```julia
 # In this example we see only the `seconds` part of the expression is defined. 
@@ -619,26 +633,26 @@ end
 
 When you run `serve()` or `serveparallel()`, all registered cron jobs are automatically started. If the server is stopped or killed, all running jobs will also be terminated. You can stop the server and all repeat tasks and cron jobs by calling the `terminate()` function or manually killing the server with `ctrl+C`.
 
-In addition, Oxygen provides utility functions to manually start and stop cron jobs: `startcronjobs()` and `stopcronjobs()`. These functions can be used outside of a web server as well.
+In addition, Dioxide provides utility functions to manually start and stop cron jobs: `startcronjobs()` and `stopcronjobs()`. These functions can be used outside of a web server as well.
 
 ## Repeat Tasks
 
-Repeat tasks provide a simple api to run a function on a set interval. 
+Repeat tasks provide a simple api to run a function on a set interval.
 
-There are two ways to register repeat tasks: 
+There are two ways to register repeat tasks:
+
 - Through the `interval` parameter in a `router()`
 - Using the `@repeat` macro
-
 
 **It's important to note that request handlers that use this property can't define additional function parameters outside of the default `HTTP.Request` parameter.**
 
 In the example below, the `/repeat/hello` endpoint is called every 0.5 seconds and `"hello"` is printed to the console each time.
 
 The `router()` function has an `interval` parameter which is used to call
-a request handler on a set interval (in seconds). 
+a request handler on a set interval (in seconds).
 
 ```julia
-using Oxygen
+using Dioxide
 
 taskrouter = router("/repeat", interval=0.5, tags=["repeat"])
 
@@ -655,6 +669,7 @@ serve()
 ```
 
 Below is an example of how to register a repeat task outside of the router
+
 ```julia
 @repeat 1.5 function()
     println("runs every 1.5 seconds")
@@ -670,7 +685,7 @@ When the server is ran, all tasks are started automatically. But the module also
 
 ## Hot reloads with Revise
 
-Oxygen can integrate with Revise to provide hot reloads, speeding up development. Since Revise recommends keeping all code to be revised in a package, you first need to move to this type of a layout.
+Dioxide can integrate with Revise to provide hot reloads, speeding up development. Since Revise recommends keeping all code to be revised in a package, you first need to move to this type of a layout.
 
 [First make sure your `Project.toml` has the required fields such as `name` to work on a package rather than a project.](https://pkgdocs.julialang.org/v1/toml-files/)
 
@@ -679,7 +694,7 @@ Next, write the main code for you routes in a module `src/MyModule.jl`:
 ```
 module MyModule
 
-using Oxygen; @oxidize
+using Dioxide; @oxidize
 
 @get "/greet" function(req::HTTP.Request)
     return "hello world!"
@@ -692,7 +707,7 @@ Then you can make a `debug.jl` entrypoint script:
 
 ```
 using Revise
-using Oxygen
+using Dioxide
 using MyModule
 
 MyModule.serve(revise=:eager)
@@ -704,19 +719,19 @@ Note that you should run another entrypoint script without Revise in production.
 
 ## Multiple Instances
 
-In some advanced scenarios, you might need to spin up multiple web severs within the same module on different ports. Oxygen provides both a static and dynamic way to create multiple instances of a web server.
+In some advanced scenarios, you might need to spin up multiple web severs within the same module on different ports. Dioxide provides both a static and dynamic way to create multiple instances of a web server.
 
 As a general rule of thumb, if you know how many instances you need ahead of time it's best to go with the static approach.
 
-### Static: multiple instance's with `@oxidize` 
+### Static: multiple instance's with `@oxidize`
 
-Oxygen provides a new macro which makes it possible to setup and run multiple instances. It generates methods and binds them to a new internal state for the current module. 
+Dioxide provides a new macro which makes it possible to setup and run multiple instances. It generates methods and binds them to a new internal state for the current module.
 
-In the example below, two simple servers are defined within modules A and B and are started in the parent module. Both modules contain all of the functions exported from Oxygen which can be called directly as shown below.
+In the example below, two simple servers are defined within modules A and B and are started in the parent module. Both modules contain all of the functions exported from Dioxide which can be called directly as shown below.
 
 ```julia
 module A
-    using Oxygen; @oxidize
+    using Dioxide; @oxidize
 
     get("/") do
         text("server A")
@@ -724,7 +739,7 @@ module A
 end
 
 module B
-    using Oxygen; @oxidize
+    using Dioxide; @oxidize
 
     get("/") do
         text("server B")
@@ -742,15 +757,14 @@ finally
 end
 ```
 
-### Dynamic: multiple instance's with `instance()` 
+### Dynamic: multiple instance's with `instance()`
 
-The `instance` function helps you create a completely independent instance of an Oxygen web server at runtime. It works by dynamically creating a julia module at runtime and loading the Oxygen code within it.
+The `instance` function helps you create a completely independent instance of an Dioxide web server at runtime. It works by dynamically creating a julia module at runtime and loading the Dioxide code within it.
 
-All of the same methods from Oxygen are available under the named instance. In the example below we can use the `get`, and `serve` by simply using dot syntax on the `app1` variable to access the underlying methods.
-
+All of the same methods from Dioxide are available under the named instance. In the example below we can use the `get`, and `serve` by simply using dot syntax on the `app1` variable to access the underlying methods.
 
 ```julia
-using Oxygen
+using Dioxide
 
 ######### Setup the first app #########
 
@@ -783,16 +797,17 @@ end
 
 ## Multithreading & Parallelism
 
-For scenarios where you need to handle higher amounts of traffic, you can run Oxygen in a 
+For scenarios where you need to handle higher amounts of traffic, you can run Dioxide in a
 multithreaded mode. In order to utilize this mode, julia must have more than 1 thread to work with. You can start a julia session with 4 threads using the command below
-```shell 
+
+```shell
 julia --threads 4
 ```
 
 ``serveparallel()`` Starts the webserver in streaming mode and handles requests in a cooperative multitasking approach. This function uses `Threads.@spawn` to schedule a new task on any available thread. Meanwhile, @async is used inside this task when calling each request handler. This allows the task to yield during I/O operations.
 
 ```julia
-using Oxygen
+using Dioxide
 using Base.Threads
 
 x = Atomic{Int64}(0);
@@ -812,20 +827,18 @@ serveparallel()
 
 ## Protocol Buffers
 
-Oxygen includes an extension for the [ProtoBuf.jl](https://github.com/JuliaIO/ProtoBuf.jl) package. This extension provides a `protobuf()` function, simplifying the process of working with Protocol Buffers in the context of web server. For a better understanding of this package, please refer to its official documentation.
-
-
+Dioxide includes an extension for the [ProtoBuf.jl](https://github.com/JuliaIO/ProtoBuf.jl) package. This extension provides a `protobuf()` function, simplifying the process of working with Protocol Buffers in the context of web server. For a better understanding of this package, please refer to its official documentation.
 
 This function has overloads for the following scenarios:
+
 - Decoding a protobuf message from the body of an HTTP request.
 - Encoding a protobuf message into the body of an HTTP request.
 - Encoding a protobuf message into the body of an HTTP response.
 
-
 ```julia
 using HTTP
 using ProtoBuf
-using Oxygen
+using Dioxide
 
 # The generated classes need to be created ahead of time (check the protobufs)
 include("people_pb.jl");
@@ -852,6 +865,7 @@ end
 ```
 
 The following is an example of a schema that was used to create the necessary Julia bindings. These bindings allow for the encoding and decoding of messages in the above example.
+
 ```protobuf
 syntax = "proto3";
 message Person {
@@ -863,10 +877,9 @@ message People {
 }
 ```
 
-
 ## Plotting
 
-Oxygen is equipped with several package extensions that enhance its plotting capabilities. These extensions make it easy to return plots directly from request handlers. All operations are performed in-memory using an IOBuffer and return a `HTTP.Response`
+Dioxide is equipped with several package extensions that enhance its plotting capabilities. These extensions make it easy to return plots directly from request handlers. All operations are performed in-memory using an IOBuffer and return a `HTTP.Response`
 
 Supported Packages and their helper utils:
 
@@ -875,9 +888,10 @@ Supported Packages and their helper utils:
 - Bonito.jl: `html`
 
 #### CairoMakie.jl
+
 ```julia
 using CairoMakie: heatmap
-using Oxygen
+using Dioxide
 
 @get "/cairo" function()
     fig, ax, pl = heatmap(rand(50, 50))
@@ -888,11 +902,12 @@ serve()
 ```
 
 #### WGLMakie.jl
+
 ```julia
 using Bonito
 using WGLMakie: heatmap
-using Oxygen
-using Oxygen: html # Bonito also exports html
+using Dioxide
+using Dioxide: html # Bonito also exports html
 
 @get "/wgl" function()
     fig = heatmap(rand(50, 50))
@@ -903,11 +918,12 @@ serve()
 ```
 
 #### Bonito.jl
+
 ```julia
 using Bonito
 using WGLMakie: heatmap
-using Oxygen
-using Oxygen: html # Bonito also exports html
+using Dioxide
+using Dioxide: html # Bonito also exports html
 
 @get "/bonito" function()
     app = App() do
@@ -922,13 +938,12 @@ end
 serve()
 ```
 
-
 ## Templating
 
-Rather than building an internal engine for templating or adding additional dependencies, Oxygen 
+Rather than building an internal engine for templating or adding additional dependencies, Dioxide
 provides two package extensions to support `Mustache.jl` and `OteraEngine.jl` templates.
 
-Oxygen provides a simple wrapper api around both packages that makes it easy to render templates from strings,
+Dioxide provides a simple wrapper api around both packages that makes it easy to render templates from strings,
 templates, and files. This wrapper api returns a `render` function which accepts a dictionary of inputs to fill out the
 template.
 
@@ -937,13 +952,14 @@ By default, the mime types are auto-detected either by looking at the content of
 If you know the mime type you can pass it directly through the `mime_type` keyword argument to skip the detection process.
 
 ### Mustache Templating
+
 Please take a look at the [Mustache.jl](https://jverzani.github.io/Mustache.jl/dev/) documentation to learn the full capabilities of the package
 
 Example 1: Rendering a Mustache Template from a File
 
 ```julia
 using Mustache
-using Oxygen
+using Dioxide
 
 # Load the Mustache template from a file and create a render function
 render = mustache("./templates/greeting.txt", from_file=true)
@@ -955,9 +971,10 @@ end
 ```
 
 Example 2: Specifying MIME Type for a plain string Mustache Template
+
 ```julia
 using Mustache
-using Oxygen
+using Dioxide
 
 # Define a Mustache template (both plain strings and mustache templates are supported)
 template_str = "Hello, {{name}}!"
@@ -972,13 +989,14 @@ end
 ```
 
 ### Otera Templating
+
 Please take a look at the [OteraEngine.jl](https://mommawatasu.github.io/OteraEngine.jl/dev/tutorial/#API) documentation to learn the full capabilities of the package
 
 Example 1: Rendering an Otera Template with Logic and Loops
 
 ```julia
 using OteraEngine
-using Oxygen
+using Dioxide
 
 # Define an Otera template
 template_str = """
@@ -1004,9 +1022,10 @@ end
 In this example, an Otera template is defined with a for-loop that iterates over a list of names, greeting each name.
 
 Example 2: Running Julia Code in Otera Template
+
 ```julia
 using OteraEngine
-using Oxygen
+using Dioxide
 
 # Define an Otera template with embedded Julia code
 template_str = """
@@ -1023,15 +1042,15 @@ end
 
 ```
 
-In this example, an Otera template is defined with embedded Julia code that calculates the square of a given number. 
+In this example, an Otera template is defined with embedded Julia code that calculates the square of a given number.
 
 ## Mounting Static Files
 
-You can mount static files using this handy function which recursively searches a folder for files and mounts everything. All files are 
+You can mount static files using this handy function which recursively searches a folder for files and mounts everything. All files are
 loaded into memory on startup.
 
 ```julia
-using Oxygen
+using Dioxide
 
 # mount all files inside the "content" folder under the "/static" path
 staticfiles("content", "static")
@@ -1040,12 +1059,12 @@ staticfiles("content", "static")
 serve()
 ```
 
-## Mounting Dynamic Files 
+## Mounting Dynamic Files
 
 Similar to staticfiles, this function mounts each path and re-reads the file for each request. This means that any changes to the files after the server has started will be displayed.
 
 ```julia
-using Oxygen
+using Dioxide
 
 # mount all files inside the "content" folder under the "/dynamic" path
 dynamicfiles("content", "dynamic")
@@ -1053,12 +1072,13 @@ dynamicfiles("content", "dynamic")
 # start the web server
 serve()
 ```
+
 ## Performance Tips
 
 Disabling the internal logger can provide some massive performance gains, which can be helpful in some scenarios.
 Anecdotally, i've seen a 2-3x speedup in `serve()` and a 4-5x speedup in `serveparallel()` performance.
 
-```julia 
+```julia
 # This is how you disable internal logging in both modes
 serve(access_log=nothing)
 serveparallel(access_log=nothing)
@@ -1066,11 +1086,11 @@ serveparallel(access_log=nothing)
 
 ## Logging
 
-Oxygen provides a default logging format but allows you to customize the format using the `access_log` parameter. This functionality is available in both the `serve()` and `serveparallel()` functions.
+Dioxide provides a default logging format but allows you to customize the format using the `access_log` parameter. This functionality is available in both the `serve()` and `serveparallel()` functions.
 
 You can read more about the logging options [here](https://juliaweb.github.io/HTTP.jl/stable/reference/#HTTP.@logfmt_str)
 
-```julia 
+```julia
 # Uses the default logging format
 serve()
 
@@ -1095,8 +1115,9 @@ application -> router -> route
 ```
 
 Now lets see some middleware in action:
+
 ```julia
-using Oxygen
+using Dioxide
 using HTTP
 
 const CORS_HEADERS = [
@@ -1158,8 +1179,7 @@ serve(middleware=[CorsMiddleware, AuthMiddleware])
 
 ## Built-in Middleware
 
-Oxygen ships with some prebuilt middleware functions so you can easily integrate bearer auth, rate limiting and CORS support to your app. You can add these at the application, router, or route level in your app through the `middleware` keyword.
-
+Dioxide ships with some prebuilt middleware functions so you can easily integrate bearer auth, rate limiting and CORS support to your app. You can add these at the application, router, or route level in your app through the `middleware` keyword.
 
 ### RateLimiter
 
@@ -1168,6 +1188,7 @@ The `RateLimiter` middleware lets you set a cap on how many requests each client
 *The rate limiting is completely based on the `req.context[:ip]` property that's added to all requests. If you use proxies or services like cloudflare that intercept requests, you'll need to parse out the actual caller's IP from the headers and reassign the `ip` property on the `request.context` object.*
 
 **Examples:**
+
 ```julia
 # Limit each client to 50 requests every 3 seconds (fixed window - default)
 serve(middleware=[RateLimiter(rate_limit=50, window=Second(3))])
@@ -1180,20 +1201,24 @@ serve(middleware=[RateLimiter(rate_limit=50, exempt_paths=["/health", "/metrics"
 ```
 
 **Strategy Options:**
+
 - `:fixed_window` (default): Efficient memory usage with periodic reset windows
 - `:sliding_window`: More precise tracking but higher memory usage per client
 
 **Common Parameters:**
+
 - `rate_limit::Int`: Maximum requests per IP within the window. Default is 100.
 - `window::Period`: Time window for rate limiting. Default is 1 minute.
 - `auto_extract_ip::Bool`: Automatically extract client IP from request. Default is true.
 - `exempt_paths::Vector{String}`: Request path prefixes to skip rate limiting. Default is empty.
 
 **Fixed Window Additional Parameters:**
+
 - `cleanup_period::Period`: Background cleanup interval. Default is 10 minutes.
 - `cleanup_threshold::Period`: Minimum age before cleanup. Default is 10 minutes.
 
 **Sliding Window Additional Parameters:**
+
 - `max_clients::Int`: Maximum client buckets in LRU cache. Default is 10000.
 
 ---
@@ -1202,10 +1227,11 @@ serve(middleware=[RateLimiter(rate_limit=50, exempt_paths=["/health", "/metrics"
 
 The `ExtractIP` middleware pulls the caller's real IP from common proxy headers (CF-Connecting-IP, True-Client-IP, X-Forwarded-For, X-Real-IP) and assigns it to `req.context[:ip]`. Use this before `RateLimiter` or logging when your app sits behind proxies or CDNs.
 
-*The `RateLimiter` middleware has a `auto_extract_ip` flag which will inject this middleware automatically. If your app needs / wants to do 
+*The `RateLimiter` middleware has a `auto_extract_ip` flag which will inject this middleware automatically. If your app needs / wants to do
 more exotic ip extraction strategies you can turn it off and implement your own middlware function. As long as the result is assigned to the `req.context[:ip]` property, the rate limiter will perform as expected.*
 
 Example:
+
 ```julia
 # run this before rate limiting when behind a proxy
 serve(middleware=[ExtractIP(), RateLimiter(auto_extract_ip=false)])
@@ -1214,14 +1240,14 @@ serve(middleware=[ExtractIP(), RateLimiter(auto_extract_ip=false)])
 ### BearerAuth
 
 In most serious applications, you'll find yourself needing to add some layer of authentication to your web app. In most cases
-this means passing an `Authorization` header, extracting the token, and then validating it either against your custom oauth server or some external service. 
+this means passing an `Authorization` header, extracting the token, and then validating it either against your custom oauth server or some external service.
 
 After authenticating a user, you'll typically want this object readily available to most if not all routes in your application, so your routes don't need to revalidate the user more than once.
 
 The `BearerAuth` middleware does exactly this and extracts the bearer token from the authorization header and passes it to your custom function. If the token's good, your handler runs; if not, the request gets bounced.
 
-
 **Example:**
+
 ```julia
 # Your function will need to perform actual token validation 
 function validate_token(token::String)
@@ -1232,30 +1258,35 @@ end
 # Only let requests with a valid token through
 serve(middleware=[BearerAuth(validate_token)])
 ```
+
 Parameters:
+
 - `validate_token`: Your function for checking if a token is legit. Return user info if it's good, or `nothing` or `missing` if not.
 
 Keyword Arguments:
+
 - `header`: The name of the header to check for the token (defaults to `"Authorization"`).
 - `scheme`: The authentication scheme prefix in the header (defaults to `"Bearer"`).
+
 ---
 
 ### CORS
 
-The `Cors` middleware handles Cross-Origin Resource Sharing (CORS) for your API. It sets the right headers and responds to preflight OPTIONS requests, so browsers can safely call your endpoints from other domains. Just configure your policy with keyword arguments and Oxygen will do the rest.
+The `Cors` middleware handles Cross-Origin Resource Sharing (CORS) for your API. It sets the right headers and responds to preflight OPTIONS requests, so browsers can safely call your endpoints from other domains. Just configure your policy with keyword arguments and Dioxide will do the rest.
 
 **Example:**
+
 ```julia
 # Let any origin connect and expose a custom header
 serve(middleware=[Cors(allowed_origins="*")])
 ```
+
 - `allowed_origins`: Value for `Access-Control-Allow-Origin` (default: "*").
 - `allowed_headers`: Value for `Access-Control-Allow-Headers` (default: "*").
 - `allowed_methods`: Value for `Access-Control-Allow-Methods` (default: "GET, POST, OPTIONS").
 - `allow_credentials`: If true, adds `Access-Control-Allow-Credentials: true`.
 - `max_age`: If set, adds `Access-Control-Max-Age` header.
 - `extra_headers`: Vector of additional key-value pairs to be added as extra CORS headers.
-
 
 ---
 
@@ -1268,6 +1299,7 @@ In a more real-world example, you'll want to utilize all three of these together
 3. `BearerAuth` - See if the current user has access to the api
 
 **Example:**
+
 ```julia
 # Mix CORS, rate limiting, and auth for a super secure API
 serve(middleware=[Cors(), RateLimiter(), BearerAuth(validate_token)])
@@ -1275,8 +1307,8 @@ serve(middleware=[Cors(), RateLimiter(), BearerAuth(validate_token)])
 
 As a reminder, you can use `RateLimiter` and `BearerAuth` middleware on the router and route level to have more fine grained limits and rates on specific endpoints / resources.
 
-
 **Example:**
+
 ```julia
 
 # Your function will need to perform actual token validation 
@@ -1305,12 +1337,12 @@ serve(middleware=[Cors(), RateLimiter(rate_limit=100)])
 
 ## Custom Response Serializers
 
-If you don't want to use Oxygen's default response serializer, you can turn it off and add your own! Just create your own special middleware function to serialize the response and add it at the end of your own middleware chain. 
+If you don't want to use Dioxide's default response serializer, you can turn it off and add your own! Just create your own special middleware function to serialize the response and add it at the end of your own middleware chain.
 
 Both `serve()` and `serveparallel()` have a `serialize` keyword argument which can toggle off the default serializer.
 
 ```julia
-using Oxygen
+using Dioxide
 using HTTP
 using JSON
 
@@ -1336,21 +1368,21 @@ end
 serve(middleware=[myserializer], serialize=false)
 ```
 
-
 ## Autogenerated Docs with Swagger
 
-Swagger documentation is automatically generated for each route you register in your application. Only the route name, parameter types, and 200 & 500 responses are automatically created for you by default. 
+Swagger documentation is automatically generated for each route you register in your application. Only the route name, parameter types, and 200 & 500 responses are automatically created for you by default.
 
 You can view your generated documentation at `/docs`, and the schema
-can be found under `/docs/schema`. Both of these values can be changed to whatever you want using the `configdocs()` function. You can also opt out of autogenerated docs entirely by calling the `disabledocs()` function 
-before starting your application. 
+can be found under `/docs/schema`. Both of these values can be changed to whatever you want using the `configdocs()` function. You can also opt out of autogenerated docs entirely by calling the `disabledocs()` function
+before starting your application.
 
 To add additional details you can either use the built-in `mergeschema()` or `setschema()`
 functions to directly modify the schema yourself or merge the generated schema from the `SwaggerMarkdown.jl` package (I'd recommend the latter)
 
 Below is an example of how to merge the schema generated from the `SwaggerMarkdown.jl` package.
+
 ```julia
-using Oxygen
+using Dioxide
 using SwaggerMarkdown
 
 # Here's an example of how you can merge autogenerated docs from SwaggerMarkdown.jl into your api
@@ -1386,8 +1418,9 @@ serve()
 ```
 
 Below is an example of how to manually modify the schema
+
 ```julia
-using Oxygen
+using Dioxide
 using SwaggerMarkdown
 
 # Only the basic information is parsed from this route when generating docs
@@ -1418,13 +1451,14 @@ mergeschema(
 )
 ```
 
-
 # API Reference (macros)
 
 #### @get, @post, @put, @patch, @delete
+
 ```julia
   @get(path, func)
 ```
+
 | Parameter | Type     | Description                |
 | :-------- | :------- | :------------------------- |
 | `path` | `string` or `router()` | **Required**. The route to register |
@@ -1433,9 +1467,11 @@ mergeschema(
 Used to register a function to a specific endpoint to handle that corresponding type of request
 
 #### @route
+
 ```julia
   @route(methods, path, func)
 ```
+
 | Parameter | Type     | Description                |
 | :-------- | :------- | :------------------------- |
 | `methods` | `array` | **Required**. The types of HTTP requests to register to this route|
@@ -1444,11 +1480,12 @@ Used to register a function to a specific endpoint to handle that corresponding 
 
 Low-level macro that allows a route to be handle multiple request types
 
-
 #### staticfiles
+
 ```julia
   staticfiles(folder, mount)
 ```
+
 | Parameter | Type     | Description                |
 | :-------- | :------- | :------------------------- |
 | `folder` | `string` | **Required**. The folder to serve files from |
@@ -1464,6 +1501,7 @@ and mounts all files under the mount directory using their relative paths.
 ```julia
   dynamicfiles(folder, mount)
 ```
+
 | Parameter | Type     | Description                |
 | :-------- | :------- | :------------------------- |
 | `folder` | `string` | **Required**. The folder to serve files from |
@@ -1478,9 +1516,11 @@ on each request, potentially picking up any file changes.
 ### Request helper functions
 
 #### html()
+
 ```julia
   html(content, status, headers)
 ```
+
 | Parameter | Type     | Description                |
 | :-------- | :------- | :------------------------- |
 | `content` | `string` | **Required**. The string to be returned as HTML |
@@ -1489,11 +1529,12 @@ on each request, potentially picking up any file changes.
 
 Helper function to designate when content should be returned as HTML
 
-
 #### queryparams()
+
 ```julia
   queryparams(request)
 ```
+
 | Parameter | Type     | Description                |
 | :-------- | :------- | :------------------------- |
 | `req` | `HTTP.Request` | **Required**. The HTTP request object |
@@ -1503,9 +1544,11 @@ Returns the query parameters from a request as a Dict()
 ### Body Functions
 
 #### text()
+
 ```julia
   text(request)
 ```
+
 | Parameter | Type     | Description                |
 | :-------- | :------- | :------------------------- |
 | `req` | `HTTP.Request` | **Required**. The HTTP request object |
@@ -1513,9 +1556,11 @@ Returns the query parameters from a request as a Dict()
 Returns the body of a request as a string
 
 #### binary()
+
 ```julia
   binary(request)
 ```
+
 | Parameter | Type     | Description                |
 | :-------- | :------- | :------------------------- |
 | `req` | `HTTP.Request` | **Required**. The HTTP request object |
@@ -1523,9 +1568,11 @@ Returns the body of a request as a string
 Returns the body of a request as a binary file (returns a vector of `UInt8`s)
 
 #### json()
+
 ```julia
   json(request, class_type)
 ```
+
 | Parameter | Type     | Description                |
 | :-------- | :------- | :------------------------- |
 | `req` | `HTTP.Request` | **Required**. The HTTP request object |

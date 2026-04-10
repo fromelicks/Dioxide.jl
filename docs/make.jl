@@ -1,11 +1,11 @@
 using Documenter
-using Oxygen
+using Dioxide
 
 makedocs(
-    sitename = "Oxygen.jl",
+    sitename = "Dioxide.jl",
     format = Documenter.HTML(),
     warnonly = true,  # everything is just a warning
-    modules = [Oxygen],
+    modules = [Dioxide],
     pages = [
         "Overview" => "index.md",
         "api.md",
@@ -26,8 +26,6 @@ makedocs(
 # See "Hosting Documentation" and deploydocs() in the Documenter manual
 # for more information.
 deploydocs(
-    repo = "github.com/OxygenFramework/Oxygen.jl.git",
+    repo = "github.com/fromelicks/Dioxide.jl.git",
     push_preview = false
 )
-
-

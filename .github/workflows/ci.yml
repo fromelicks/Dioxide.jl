@@ -65,7 +65,7 @@ jobs:
       - run: |
           julia --project=docs -e '
             using Documenter: doctest
-            using Oxygen
-            doctest(Oxygen)'
+            using Dioxide
+            doctest(Dioxide)'
       - run: julia --project=docs docs/make.jl
 

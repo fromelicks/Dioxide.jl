@@ -2,7 +2,7 @@ module ThunderingHerdTest
 using Test
 using HTTP
 using ..Constants
-using Oxygen; @oxidize
+using Dioxide; @oxidize
 
 allowed_origins = [ "Access-Control-Allow-Origin" => "*" ]
 
@@ -32,12 +32,12 @@ index = router(middleware=[CorsHandler])
 end
 
 serve(
-    port = PORT, 
-    host = HOST, 
-    async = true, 
-    show_errors = false, 
-    show_banner = false, 
-    access_log = nothing, 
+    port = PORT,
+    host = HOST,
+    async = true,
+    show_errors = false,
+    show_banner = false,
+    access_log = nothing,
     parallel = Base.Threads.nthreads() > 1
 )
 
@@ -57,7 +57,7 @@ serve(
 
     @test success == 100
     @test failures == 0
-end 
+end
 
 terminate()
 

@@ -1,8 +1,8 @@
-module AppContextTests 
+module AppContextTests
 using Test
 using HTTP
 using ..Constants
-using Oxygen; @oxidize
+using Dioxide; @oxidize
 
 struct Person
     name::String
@@ -31,7 +31,7 @@ end
 
 serve(port=PORT, host=HOST, async=true, show_errors=false, show_banner=false, access_log=nothing)
 
-@testset "null context tests" begin 
+@testset "null context tests" begin
     try
         response = HTTP.get("$localhost/injected")
     catch e
@@ -67,31 +67,31 @@ serve(port=PORT, host=HOST, async=true, show_errors=true, show_banner=false, acc
     @test context() == person
 end
 
-@testset "standard get requests" begin 
+@testset "standard get requests" begin
     response = HTTP.get("$localhost/test")
     @test response.status == 200
     @test text(response) == "Hello World"
 end
 
-@testset "accessing injected context from a function handler" begin 
+@testset "accessing injected context from a function handler" begin
     response = HTTP.get("$localhost/injected")
     @test response.status == 200
     @test json(response, Person) == person
 end
 
-@testset "accessing injected context from kwargs" begin 
+@testset "accessing injected context from kwargs" begin
     response = HTTP.get("$localhost/kwarg-only")
     @test response.status == 200
     @test json(response, Person) == person
 end
 
-@testset "accessing injected context from kwargs (both request and context)" begin 
+@testset "accessing injected context from kwargs (both request and context)" begin
     response = HTTP.get("$localhost/both-kwargs")
     @test response.status == 200
     @test json(response, Person) == person
 end
 
-@testset "context() method only" begin 
+@testset "context() method only" begin
     response = HTTP.get("$localhost/method-only")
     @test response.status == 200
     @test json(response, Person) == person

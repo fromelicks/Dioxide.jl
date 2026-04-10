@@ -2,9 +2,9 @@ module TimeZonesExt
 
 import HTTP
 import TimeZones: ZonedDateTime, ISOZonedDateTimeFormat
-import Oxygen.Core.Types: Nullable
-import Oxygen.Core.Util: parseparam
-import Oxygen.Core.AutoDoc: is_custom_struct, gettype, getformat
+import Dioxide.Core.Types: Nullable
+import Dioxide.Core.Util: parseparam
+import Dioxide.Core.AutoDoc: is_custom_struct, gettype, getformat
 
 export parseparam, is_custom_struct, gettype, getformat
 

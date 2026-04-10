@@ -1,6 +1,6 @@
 # Api
 
-Documentation for Oxygen.jl
+Documentation for Dioxide.jl
 
 ## Starting the webserver
 ```@docs 

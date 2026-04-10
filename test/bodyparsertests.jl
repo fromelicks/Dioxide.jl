@@ -1,12 +1,12 @@
 
-module BodyParserTests 
+module BodyParserTests
 using Test
 
-using Oxygen
-using Oxygen: set_content_size!
+using Dioxide
+using Dioxide: set_content_size!
 
 struct rank
-    title   :: String 
+    title   :: String
     power   :: Float64
 end
 
@@ -24,14 +24,14 @@ json(req)
     @test isnothing(queryparams(Response(200; body="")))
 end
 
-@testset "formdata() Request struct keyword tests" begin 
+@testset "formdata() Request struct keyword tests" begin
     req = Request("POST", "/", [], "message=hello world&value=3")
     data = formdata(req)
     @test data["message"] == "hello world"
     @test data["value"] == "3"
 end
 
-@testset "formdata() Response struct keyword tests" begin 
+@testset "formdata() Response struct keyword tests" begin
     req = Response("message=hello world&value=3")
     data = formdata(req)
     @test data["message"] == "hello world"
@@ -45,7 +45,7 @@ end
     @testset "when add is false and replace is false" begin
         set_content_size!(body, headers, add=false, replace=false)
         @test length(headers) == 1
-        @test headers[1].first == "Content-Type" 
+        @test headers[1].first == "Content-Type"
         @test headers[1].second == "text/plain"
     end
 
@@ -80,10 +80,10 @@ end
 end
 
 
-@testset "json() Request struct keyword tests" begin 
+@testset "json() Request struct keyword tests" begin
 
 
-    @testset "json() Request struct keyword tests" begin 
+    @testset "json() Request struct keyword tests" begin
 
         req = Request("GET", "/json", [], "{\"message\":[NaN,1.0]}")
         @test isnan(json(req, allownan = true)["message"][1])
@@ -98,7 +98,7 @@ end
     end
 
 
-    @testset "json() Request stuct keyword with class_type" begin 
+    @testset "json() Request stuct keyword with class_type" begin
 
         req = Request("GET","/", [],"""{"title": "viscount", "power": NaN}""")
         myjson = json(req, rank, allownan = true)
@@ -111,7 +111,7 @@ end
     end
 
 
-    @testset "regular Request json() tests" begin 
+    @testset "regular Request json() tests" begin
 
         req = Request("GET", "/json", [], "{\"message\":[null,1.0]}")
         @test isnothing(json(req)["message"][1])
@@ -130,7 +130,7 @@ end
     end
 
 
-    @testset "json() Request with class_type" begin 
+    @testset "json() Request with class_type" begin
 
         req = Request("GET","/", [],"""{"title": "viscount", "power": NaN}""")
         myjson = json(req, rank, allownan = true)
@@ -142,7 +142,7 @@ end
 
         # test invalid json
         req = Request("GET","/", [],"""{}""")
-        @test_throws TypeError json(req, rank) 
+        @test_throws TypeError json(req, rank)
 
         # test extra key
         req = Request("GET","/", [],"""{"title": "viscount", "power": 9000.1, "extra": "hi"}""")
@@ -152,7 +152,7 @@ end
     end
 
 
-    @testset "json() Response" begin 
+    @testset "json() Response" begin
 
         res = Response("""{"title": "viscount", "power": 9000.1}""")
         myjson = json(res)
@@ -164,7 +164,7 @@ end
 
     end
 
-    @testset "json() Response struct keyword tests" begin 
+    @testset "json() Response struct keyword tests" begin
 
         req = Response("{\"message\":[NaN,1.0]}")
         @test isnan(json(req, allownan = true)["message"][1])
@@ -179,7 +179,7 @@ end
     end
 
 
-    @testset "json() Response stuct keyword with class_type" begin 
+    @testset "json() Response stuct keyword with class_type" begin
 
         req = Response("""{"title": "viscount", "power": NaN}""")
         myjson = json(req, rank, allownan = true)
@@ -192,7 +192,7 @@ end
     end
 
 
-    @testset "regular json() Response tests" begin 
+    @testset "regular json() Response tests" begin
 
         req = Response("{\"message\":[null,1.0]}")
         @test isnothing(json(req)["message"][1])
@@ -211,7 +211,7 @@ end
     end
 
 
-    @testset "json() Response with class_type" begin 
+    @testset "json() Response with class_type" begin
 
         req = Response("""{"title": "viscount", "power": NaN}""")
         myjson = json(req, rank; allownan=true)
@@ -223,7 +223,7 @@ end
 
         # test invalid json
         req = Response("""{}""")
-        @test_throws TypeError json(req, rank) 
+        @test_throws TypeError json(req, rank)
 
         # test extra key
         req = Response("""{"title": "viscount", "power": 9000.1, "extra": "hi"}""")

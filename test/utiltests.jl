@@ -1,6 +1,6 @@
 module UtilTests
 using Test
-using Oxygen.Core.Util
+using Dioxide.Core.Util
 
 @testset "join_url_path" begin
     # prefix == nothing returns route verbatim (current implementation)

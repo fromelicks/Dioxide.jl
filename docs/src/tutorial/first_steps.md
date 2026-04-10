@@ -1,6 +1,6 @@
 # First Steps
 
-In this tutorial, you'll learn about all the core features of Oxygen ia a simple step-by-step approach.
+In this tutorial, you'll learn about all the core features of Dioxide ia a simple step-by-step approach.
 This guide will be aimed at beginner/intermediate users and will gradually build upon each other. 
 
 ## Setup your first project
@@ -25,10 +25,10 @@ Activate your current environment
 pkg> activate .
 ```
 
-Install the latest version of Oxygen and HTTP
+Install the latest version of Dioxide and HTTP
 
 ```
-pkg> add Oxygen HTTP
+pkg> add Dioxide HTTP
 ```
 
 Press the backspace button to exit the package manager and return to the julia repl
@@ -52,11 +52,11 @@ For the duration of this guide, we will be working out of the `src/main.jl` file
 
 ## Creating your first web server
 
-Here's an example of what a simple Oxygen server could look like
+Here's an example of what a simple Dioxide server could look like
 
 ```julia
 module Main 
-using Oxygen
+using Dioxide
 using HTTP
 
 @get "/greet" function(req::HTTP.Request)
@@ -76,11 +76,11 @@ include("src/main.jl")
 ## Line by line
 
 ```julia
-using Oxygen
+using Dioxide
 using HTTP
 ```
 
-Here we pull in the both libraries our api depends on. The `@get` macro and `serve()` function come from Oxygen
+Here we pull in the both libraries our api depends on. The `@get` macro and `serve()` function come from Dioxide
 and the `HTTP.Request` type comes from the HTTP library.
 
 Next we move into the core snippet where we define a route for our api. This route is made up of several components.
