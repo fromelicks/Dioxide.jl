@@ -1,12 +1,11 @@
 module AutoDoc
 using HTTP
-using JSON
 using Dates
 using DataStructures
 using Reexport
 using RelocatableFolders
 
-using ..Util: html, recursive_merge
+using ..Util: html, recursive_merge, serialize
 using ..Constants
 using ..AppContext: ServerContext, Documenation
 using ..Types: TaggedRoute, TaskDefinition, CronDefinition, Nullable, Param, isrequired
@@ -269,7 +268,7 @@ function create_array_field_schema(array_type::Type, schemas::Dict, p)::Dict
 
     # Add default value if it exists
     if p.hasdefault
-        field_schema["default"] = JSON.json(p.default) # for special defaults we need to convert to JSON
+        field_schema["default"] = serialize(p.default) # for special defaults we need to convert to JSON
     end
 
     return field_schema

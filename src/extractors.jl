@@ -1,11 +1,10 @@
 module Extractors
 
-using JSON
 using Base: @kwdef
 using HTTP
 using Dates
 
-using ..Util: text, json, formdata, parseparam
+using ..Util: text, json, formdata, parseparam, deserialize
 using ..Reflection: struct_builder, extract_struct_info
 using ..Errors: ValidationError
 using ..Types
@@ -120,7 +119,7 @@ Extracts a JSON object from a request and converts it into a custom struct
 """
 function extract(param::Param{Json{T}}, request::LazyRequest) :: Json{T} where {T}
     instance = safe_extract(param) do
-        JSON.parse(textbody(request), T) 
+        deserialize(textbody(request), T)
     end
     valid_instance = try_validate(param, instance)
     return Json(valid_instance)

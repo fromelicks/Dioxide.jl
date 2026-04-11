@@ -1,6 +1,5 @@
 
-using HTTP 
-using JSON
+using HTTP
 
 export text, binary, json, formdata
 
@@ -39,23 +38,23 @@ end
 
 
 """
-    json(request::HTTP.Request; keyword_arguments...)
+    json(request::HTTP.Request)
 
-Read the body of a HTTP.Request as JSON with additional arguments for the read/serializer.
+Read the body of a HTTP.Request as a generic JSON object.
 """
-function json(req::HTTP.Request; kwargs...)
+function json(req::HTTP.Request)
     body = IOBuffer(HTTP.payload(req))
-    return eof(body) ? nothing : JSON.parse(body; kwargs...)    
+    return eof(body) ? nothing : deserialize(body)
 end
 
 """
-    json(request::HTTP.Request, class_type; keyword_arguments...)
+    json(request::HTTP.Request, class_type)
 
-Read the body of a HTTP.Request as JSON with additional arguments for the read/serializer into a custom struct.
+Read the body of a HTTP.Request as JSON and deserialize it into a custom struct.
 """
-function json(req::HTTP.Request, class_type::Type{T}; kwargs...) :: T where {T}
+function json(req::HTTP.Request, class_type::Type{T}) :: T where {T}
     body = IOBuffer(HTTP.payload(req))
-    return eof(body) ? nothing : JSON.parse(body, class_type; kwargs...)    
+    return eof(body) ? nothing : deserialize(body, class_type)
 end
 
 
@@ -82,22 +81,22 @@ end
 
 
 """
-    json(response::HTTP.Response; keyword_arguments)
+    json(response::HTTP.Response)
 
-Read the body of a HTTP.Response as JSON with additional keyword arguments
+Read the body of a HTTP.Response as a generic JSON object.
 """
-function json(response::HTTP.Response; kwargs...) :: JSON.Object
-    return JSON.parse(response.body; kwargs...)
+function json(response::HTTP.Response) :: JSONObject
+    return deserialize(response.body)
 end
 
 
 """
-    json(response::HTTP.Response, class_type; keyword_arguments)
+    json(response::HTTP.Response, class_type)
 
-Read the body of a HTTP.Response as JSON with additional keyword arguments and serialize it into a custom struct
+Read the body of a HTTP.Response as JSON and deserialize it into a custom struct.
 """
-function json(response::HTTP.Response, class_type::Type{T}; kwargs...) :: T where {T}
-    return JSON.parse(response.body, class_type; kwargs...)
+function json(response::HTTP.Response, class_type::Type{T}) :: T where {T}
+    return deserialize(response.body, class_type)
 end
 
 

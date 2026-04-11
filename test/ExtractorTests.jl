@@ -5,6 +5,7 @@ using Test
 using HTTP
 using Suppressor
 using ProtoBuf
+using StructTypes
 using ..Constants
 using Dioxide; @oxidize
 using Dioxide: extract, Param, LazyRequest, Extractor, ProtoBuffer, isbodyparam
@@ -19,11 +20,13 @@ struct Person
     name::String
     age::Int
 end
+StructTypes.StructType(::Type{Person}) = StructTypes.Struct()
 
 @kwdef struct Home
     address::String
     owner::Person
 end
+StructTypes.StructType(::Type{Home}) = StructTypes.Struct()
 
 # Add a lower bound to age with a global validator
 validate(p::Person) = p.age >= 0
