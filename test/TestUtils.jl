@@ -1,4 +1,5 @@
 module TestUtils
+
 using Test
 
 export has_property
@@ -9,8 +10,8 @@ export value_count
 """
     values_present(dict, key, values)
 
-Asserts that the passed dictionary both safely contains the specified key, 
-and all the passed values are found in that collection. 
+Asserts that the passed dictionary both safely contains the specified key,
+and all the passed values are found in that collection.
 Collection may contain additional values.
 """
 function values_present(dict, key, values)

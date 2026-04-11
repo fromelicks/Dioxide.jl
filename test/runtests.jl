@@ -1,56 +1,62 @@
-module RunTests 
+using Test
 
-include("constants.jl"); using .Constants
-include("test_utils.jl"); using .TestUtils
+include("Constants.jl")
+include("TestUtils.jl")
 
-# #### Extension Tests ####
+using .Constants
+using .TestUtils
 
-include("extensions/timezonetests.jl")
-include("extensions/templatingtests.jl")
-include("extensions/protobuf/protobuftests.jl")
-include("extensions/cairomakietests.jl")
-include("extensions/wglmakietests.jl")
-include("extensions/bonitotests.jl")
+@testset "Dioxide tests" begin
+    @testset "Extensions" begin
+        include("extensions/TimeZoneTests.jl")
+        include("extensions/TemplatingTests.jl")
+        include("extensions/protobuf/ProtobufTests.jl")
+        include("extensions/CairoMakieTests.jl")
+        include("extensions/WGLMakieTests.jl")
+        include("extensions/BonitoTests.jl")
+    end
 
-#### Sepcial Handler Tests ####
+    @testset "Special Handlers" begin
+        include("SSETests.jl")
+        include("WebSocketTests.jl")
+        include("StreamingTests.jl")
+        include("HandlerTests.jl")
+    end
 
-include("ssetests.jl")
-include("websockettests.jl")
-include("streamingtests.jl")
-include("handlertests.jl")
+    @testset "Core" begin
+        include("UtilTests.jl")
+        include("TestReexports.jl")
+        include("PrecompilationTests.jl")
+        include("AutoDocTests.jl")
+        include("ExtractorTests.jl")
+        include("ReflectionTests.jl")
+        include("MetricsTests.jl")
+        include("RoutingFunctionsTests.jl")
+        include("RenderTests.jl")
+        include("BodyParserTests.jl")
+        include("CronTests.jl")
+        include("OxidizeTest.jl")
+        include("MultiInstanceTests.jl")
+        include("ParallelTests.jl")
+        include("TaskManagementTests.jl")
+        include("CronManagementTests.jl")
+        include("MiddlewareTests.jl")
+        include("AppContextTests.jl")
+        include("PathPrefixUrlTests.jl")
+        include("OriginalTests.jl")
+        include("ReviseTest.jl")
+    end
 
-#### Core Tests ####
-include("utiltests.jl")
-include("test_reexports.jl")
-include("precompilationtest.jl")
-include("autodoctests.jl")
-include("extractortests.jl")
-include("reflectiontests.jl")
-include("metricstests.jl")
-include("routingfunctionstests.jl")
-include("rendertests.jl")
-include("bodyparsertests.jl")
-include("crontests.jl")
-include("oxidise.jl")
-include("instancetests.jl")
-include("paralleltests.jl")
-include("taskmanagement.jl")
-include("cronmanagement.jl")
-include("middlewaretests.jl")
-include("appcontexttests.jl")
-include("path_prefix_tests.jl")
-include("originaltests.jl")
-include("revise.jl")
+    @testset "Scenarios" begin
+        include("./scenarios/ThunderingHerdTest.jl")
+    end
 
-#### Scenario Tests ####
-include("./scenarios/thunderingherd.jl")
-
-#### Prebuilt Middleware Tests ####
-include("middleware/extract_ip_tests.jl")
-include("middleware/ratelimitter_tests.jl")
-include("middleware/ratelimitter_lru_tests.jl")
-include("middleware/authmiddleware_tests.jl")
-include("middleware/cors_middleware_tests.jl")
-include("middleware/lifecycle_middleware_tests.jl")
-
-end 
+    @testset "Prebuilt Middleware" begin
+        include("middleware/ExtractIPTests.jl")
+        include("middleware/RateLimiterTests.jl")
+        include("middleware/RateLimiterLRUTests.jl")
+        include("middleware/AuthMiddlewareTests.jl")
+        include("middleware/CORSMiddlewareTests.jl")
+        include("middleware/LifecycleMiddlewareTests.jl")
+    end
+end

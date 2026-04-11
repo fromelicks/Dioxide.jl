@@ -1,4 +1,5 @@
 module ThunderingHerdTest
+
 using Test
 using HTTP
 using ..Constants
@@ -42,7 +43,6 @@ serve(
 )
 
 @testset "async spam requests" begin
-
     success = 0
     failures = 0
 

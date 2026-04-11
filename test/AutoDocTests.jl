@@ -80,8 +80,6 @@ schemas = ctx.docs.schema["components"]["schemas"]
     # Fix: Test that mergeschema will not duplicate keys in simple vectors
     @test value_count(obj, "required", "field1") == 1
 
-    obj1 = Dict("required" => ["field1"])
-    obj2 = Dict("required" => ["field2"])
     merged = Dioxide.AutoDoc.mergeschema(obj,obj)
 
     # Test that partial arrays are combined in output
@@ -92,7 +90,7 @@ schemas = ctx.docs.schema["components"]["schemas"]
     obj = Dict("required" => ["field1","field2","field2"])
     merged = Dioxide.AutoDoc.mergeschema(obj,obj)
     @test value_count(obj, "required", "field1") == 1
-    # Verify that merge doesn't remove duplciate entries
+    # Verify that merge doesn't remove duplicate entries
     @test value_count(obj, "required", "field2") == 2
 end
 

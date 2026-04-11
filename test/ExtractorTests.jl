@@ -28,7 +28,7 @@ end
 # Add a lower bound to age with a global validator
 validate(p::Person) = p.age >= 0
 
-@testset "Extactor builder sytnax" begin
+@testset "Extractor builder syntax" begin
 
     @test Json{Person}(x -> x.age >= 25) isa Extractor
 

@@ -56,12 +56,12 @@ end
     end
 end
 
-serve(port=PORT, host=HOST, async=true,  show_errors=false, show_banner=false, access_log=nothing)
+serve(port=WS_PORT, host=HOST, async=true,  show_errors=false, show_banner=false, access_log=nothing)
 
 @testset "Websocket Tests" begin
 
     @testset "/ws route" begin
-        WebSockets.open("ws://$HOST:$PORT/ws") do ws
+        WebSockets.open("ws://$HOST:$WS_PORT/ws") do ws
             send(ws, "Test message")
             response = receive(ws)
             @test response == "Received message: Test message"
@@ -69,7 +69,7 @@ serve(port=PORT, host=HOST, async=true,  show_errors=false, show_banner=false, a
     end
 
     @testset "/router/ws route" begin
-        WebSockets.open("ws://$HOST:$PORT/router/ws") do ws
+        WebSockets.open("ws://$HOST:$WS_PORT/router/ws") do ws
             send(ws, "Test message")
             response = receive(ws)
             @test response == "Received message: Test message"
@@ -77,7 +77,7 @@ serve(port=PORT, host=HOST, async=true,  show_errors=false, show_banner=false, a
     end
 
     @testset "/ws with arg route" begin
-        WebSockets.open("ws://$HOST:$PORT/ws/9") do ws
+        WebSockets.open("ws://$HOST:$WS_PORT/ws/9") do ws
             send(ws, "Test message")
             response = receive(ws)
             @test response == "Received message from 9: Test message"
@@ -85,7 +85,7 @@ serve(port=PORT, host=HOST, async=true,  show_errors=false, show_banner=false, a
     end
 
     @testset "/ws with @get" begin
-        WebSockets.open("ws://$HOST:$PORT/ws/get") do ws
+        WebSockets.open("ws://$HOST:$WS_PORT/ws/get") do ws
             send(ws, "Test message")
             response = receive(ws)
             @test response == "Received message: Test message"

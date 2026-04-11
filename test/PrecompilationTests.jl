@@ -5,8 +5,6 @@ using HTTP
 using Dioxide: text
 using ..Constants
 
-# Load in the custom pacakge & trigger any precompilation
-push!(LOAD_PATH, "./TestPackage")
 using TestPackage
 
 # call the start function from the TestPackage

@@ -152,7 +152,6 @@ end
 
         data = json(r)
         @test data["server"]["total_requests"] == 10
-        @test data["server"]["total_requests"] == 10
         @test data["server"]["total_errors"] == 0
 
     finally
