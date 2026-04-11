@@ -1,7 +1,6 @@
 module Metrics
 
 using HTTP
-using JSON
 using Dates
 using DataStructures
 using Statistics

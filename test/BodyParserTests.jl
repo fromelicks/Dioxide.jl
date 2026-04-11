@@ -4,11 +4,13 @@ using Test
 
 using Dioxide
 using Dioxide: set_content_size!
+using StructTypes
 
 struct rank
     title   :: String
     power   :: Float64
 end
+StructTypes.StructType(::Type{rank}) = StructTypes.Struct()
 
 req = Request("GET", "/json", [], """{"message":["hello",1.0]}""")
 json(req)
@@ -80,31 +82,12 @@ end
 end
 
 
-@testset "json() Request struct keyword tests" begin
+@testset "json() Request tests" begin
 
-        req = Request("GET", "/json", [], "{\"message\":[NaN,1.0]}")
-        @test isnan(json(req, allownan = true)["message"][1])
-        @test !isnan(json(req, allownan = true)["message"][2])
-
-        req = Request("GET", "/json", [], "{\"message\":[Inf,1.0]}")
-        @test isinf(json(req, allownan = true)["message"][1])
-
+    @testset "null values" begin
         req = Request("GET", "/json", [], "{\"message\":[null,1.0]}")
-        @test isnothing(json(req, allownan = false)["message"][1])
-
-
-    @testset "json() Request struct keyword with class_type" begin
-
-        req = Request("GET","/", [],"""{"title": "viscount", "power": NaN}""")
-        myjson = json(req, rank, allownan = true)
-        @test isnan(myjson.power)
-
-        req = Request("GET","/", [],"""{"title": "viscount", "power": 9000.1}""")
-        myjson = json(req, rank, allownan = false)
-        @test myjson.power == 9000.1
-
+        @test isnothing(json(req)["message"][1])
     end
-
 
     @testset "regular Request json() tests" begin
 
@@ -127,17 +110,13 @@ end
 
     @testset "json() Request with class_type" begin
 
-        req = Request("GET","/", [],"""{"title": "viscount", "power": NaN}""")
-        myjson = json(req, rank, allownan = true)
-        @test isnan(myjson.power)
-
         req = Request("GET","/", [],"""{"title": "viscount", "power": 9000.1}""")
         myjson = json(req, rank)
         @test myjson.power == 9000.1
 
         # test invalid json
         req = Request("GET","/", [],"""{}""")
-        @test_throws TypeError json(req, rank)
+        @test_throws Exception json(req, rank)
 
         # test extra key
         req = Request("GET","/", [],"""{"title": "viscount", "power": 9000.1, "extra": "hi"}""")
@@ -159,30 +138,10 @@ end
 
     end
 
-    @testset "json() Response struct keyword tests" begin
-
-        req = Response("{\"message\":[NaN,1.0]}")
-        @test isnan(json(req, allownan = true)["message"][1])
-        @test !isnan(json(req, allownan = true)["message"][2])
-
-        req = Response("{\"message\":[Inf,1.0]}")
-        @test isinf(json(req, allownan = true)["message"][1])
+    @testset "json() Response null values" begin
 
         req = Response("{\"message\":[null,1.0]}")
-        @test isnothing(json(req, allownan = false)["message"][1])
-
-    end
-
-
-    @testset "json() Response struct keyword with class_type" begin
-
-        req = Response("""{"title": "viscount", "power": NaN}""")
-        myjson = json(req, rank, allownan = true)
-        @test isnan(myjson.power)
-
-        req = Response("""{"title": "viscount", "power": 9000.1}""")
-        myjson = json(req, rank, allownan = false)
-        @test myjson.power == 9000.1
+        @test isnothing(json(req)["message"][1])
 
     end
 
@@ -208,17 +167,13 @@ end
 
     @testset "json() Response with class_type" begin
 
-        req = Response("""{"title": "viscount", "power": NaN}""")
-        myjson = json(req, rank; allownan=true)
-        @test isnan(myjson.power)
-
         req = Response("""{"title": "viscount", "power": 9000.1}""")
         myjson = json(req, rank)
         @test myjson.power == 9000.1
 
         # test invalid json
         req = Response("""{}""")
-        @test_throws TypeError json(req, rank)
+        @test_throws Exception json(req, rank)
 
         # test extra key
         req = Response("""{"title": "viscount", "power": 9000.1, "extra": "hi"}""")

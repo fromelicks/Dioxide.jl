@@ -1,5 +1,4 @@
-using HTTP 
-using JSON
+using HTTP
 using Dates
 
 using ..Errors: ValidationError
@@ -136,7 +135,7 @@ function parseparam(::Type{T}, str::String; escape=true) where {T}
     try
         return parse(T, escape ? HTTP.unescapeuri(str) : str)
     catch
-        return JSON.parse(escape ? HTTP.unescapeuri(str) : str, T)
+        return deserialize(escape ? HTTP.unescapeuri(str) : str, T)
     end
 end
 
@@ -171,7 +170,7 @@ end
 
 function format_response!(req::HTTP.Request, content::Any)
     # Convert anthything else to a JSON string
-    body = JSON.json(content)
+    body = serialize(content)
     HTTP.setheader(req.response, "Content-Type" => "application/json; charset=utf-8")
     HTTP.setheader(req.response, "Content-Length" => string(sizeof(body)))
 

@@ -1,7 +1,6 @@
 module RoutingFunctionsTests
 using Test
 using HTTP
-using JSON
 using Sockets
 using Dates
 

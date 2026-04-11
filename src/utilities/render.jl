@@ -1,6 +1,5 @@
 
 using HTTP
-using JSON
 using MIMEs
 
 export html, text, json, xml, js, css, binary, file
@@ -36,7 +35,7 @@ end
 A convenience function to return a String that should be interpreted as JSON
 """
 function json(content::Any; status = 200, headers = []) :: HTTP.Response
-    body = JSON.json(content)
+    body = serialize(content)
     response = HTTP.Response(status, headers, body = body)
     HTTP.setheader(response, "Content-Type" => "application/json; charset=utf-8")
     HTTP.setheader(response, "Content-Length" => string(sizeof(body)))

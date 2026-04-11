@@ -4,7 +4,6 @@ using Base: @kwdef
 using HTTP
 using HTTP: Router
 using Sockets
-using JSON
 using Base
 using Dates
 using Reexport
